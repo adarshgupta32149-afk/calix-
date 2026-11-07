@@ -1,3 +1,5 @@
+import { colors } from '../palette';
+
 /**
  * The Learn tab's library: real articles and videos from around the web, each with a
  * breakdown written for Cali in our own words, and a link back to the original.
@@ -8,8 +10,8 @@
 
 export type LearnCategory = 'basics' | 'pull' | 'balance' | 'statics' | 'core' | 'legs' | 'mobility' | 'recovery';
 
-/** Learning is teal across the app; categories are told apart by their names. */
-const LEARN_COLOR = '#1FD1E0';
+/** Every category uses the template's learning colour; categories are told apart by their names. */
+const LEARN_COLOR = colors.learn;
 
 export const CATEGORIES: { id: LearnCategory; label: string; color: string }[] = [
   { id: 'basics', label: 'Basics', color: LEARN_COLOR },

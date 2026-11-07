@@ -62,9 +62,9 @@ export function Podium({ rows, board }: { rows: BoardRow[]; board: Board }) {
   );
 }
 
-/** Gold, silver and bronze blocks: rank is the one place these metals appear. */
+/** Gold, silver and bronze blocks. Real metals, so they stay the same in every colour template. */
 const MEDAL = [
-  { fill: colors.gold, ink: colors.onGold },
+  { fill: '#F5C542', ink: '#1E1600' },
   { fill: '#C9D3E6', ink: '#0B1324' },
   { fill: '#D98A4E', ink: '#1E0D02' },
 ] as const;

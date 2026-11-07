@@ -77,7 +77,7 @@ export default function RootLayout() {
   return (
     <I18nProvider>
       <AppStateProvider>
-        <StatusBar style="light" />
+        <StatusBar style={colors.isLight ? 'dark' : 'light'} />
         <SocialProvider>
           <MenuShell>
             <Stack

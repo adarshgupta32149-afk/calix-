@@ -16,8 +16,8 @@ export function CategoryTag({ category, onImage }: { category: LearnCategory; on
   const { t } = useT();
   return (
     <View style={[s.tag, onImage && s.tagOnImage]}>
-      <View style={[s.tagDot, { backgroundColor: c.color }]} />
-      <Text style={[s.tagText, { color: c.color }]}>{t(`learn.cat.${c.id}` as Key)}</Text>
+      <View style={[s.tagDot, { backgroundColor: onImage ? colors.onImage : c.color }]} />
+      <Text style={[s.tagText, { color: onImage ? colors.onImage : c.color }]}>{t(`learn.cat.${c.id}` as Key)}</Text>
     </View>
   );
 }
@@ -159,14 +159,15 @@ export function ArticleRow({ article }: { article: Article }) {
 
 const s = StyleSheet.create({
   tag: { flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-start' },
-  tagOnImage: { backgroundColor: alpha(colors.bg, 0.62), paddingVertical: 4, paddingHorizontal: 9, borderRadius: radius.pill },
+  // Chips on photos are dark glass with white text in every template, light or dark.
+  tagOnImage: { backgroundColor: 'rgba(0,0,0,0.55)', paddingVertical: 4, paddingHorizontal: 9, borderRadius: radius.pill },
   tagDot: { width: 6, height: 6, borderRadius: 3 },
   tagText: { fontFamily: font, fontSize: 11, fontWeight: '800', letterSpacing: 0.5, textTransform: 'uppercase' },
 
   play: { alignItems: 'center', justifyContent: 'center', backgroundColor: colors.frostHi },
-  duration: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: alpha(colors.bg, 0.72), paddingVertical: 3, paddingHorizontal: 7, borderRadius: 8 },
+  duration: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: 'rgba(0,0,0,0.6)', paddingVertical: 3, paddingHorizontal: 7, borderRadius: 8 },
   durationCorner: { position: 'absolute', right: 8, bottom: 8 },
-  durationText: { fontFamily: font, color: colors.text, fontSize: 11, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  durationText: { fontFamily: font, color: colors.onImage, fontSize: 11, fontWeight: '800', fontVariant: ['tabular-nums'] },
 
   featureVideo: { aspectRatio: 16 / 10, borderRadius: radius.lg, overflow: 'hidden', backgroundColor: colors.navyPanel, borderWidth: 1, borderColor: colors.border },
   featureTop: { position: 'absolute', top: 14, left: 14, right: 14, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
