@@ -1,3 +1,5 @@
+import { colors } from '../palette';
+
 /**
  * The social side of Cali: Shorts (vertical videos up to 3 minutes), the Feed (photo and text
  * posts in topic spaces) and Messages. Plain data and a reducer, so it can be tested without
@@ -52,8 +54,8 @@ export interface Short extends Engagement {
 
 export type SpaceId = 'progress' | 'form' | 'questions' | 'wins' | 'memes';
 
-/** Every space shares the brand orange: a space is told apart by its name, not a colour. */
-const SPACE_COLOR = '#FF7A3D';
+/** Every space shares the brand colour: a space is told apart by its name, not a colour. */
+const SPACE_COLOR = colors.brandText;
 
 export const SPACES: { id: SpaceId; label: string; color: string; blurb: string }[] = [
   { id: 'progress', label: 'Progress', color: SPACE_COLOR, blurb: 'Before and afters, week-by-week logs.' },

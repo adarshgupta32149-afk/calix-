@@ -14,7 +14,7 @@ const TONES: Record<PosterTone, { bg: readonly [string, string, ...string[]]; in
   navy: { bg: ['#1C2950', '#0E1730'], ink: colors.text, soft: colors.muted, light: false },
   ink: { bg: ['#22325E', '#121C3A'], ink: colors.text, soft: colors.muted, light: false },
   gold: { bg: ['#FFD65C', '#FFBA24'], ink: colors.onGold, soft: '#5A4100', light: true },
-  ember: { bg: ['#FF6A2E', '#E8440E'], ink: colors.onBrand, soft: colors.onBrandMuted, light: true },
+  ember: { bg: [colors.brandHi, colors.brandLo], ink: colors.onBrand, soft: colors.onBrandMuted, light: true },
 };
 
 const AUTO_MS = 4800;
