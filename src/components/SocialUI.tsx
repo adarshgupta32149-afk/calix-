@@ -7,24 +7,26 @@ import { PressScale } from '@/components/motion';
 import * as haptics from '@/lib/haptics';
 import { useT } from '@/i18n';
 import { useAgo } from '@/i18n/useAgo';
-import { personById, shortCount, type Person } from '@/lib/social';
+import { ME, personById, shortCount, type Person } from '@/lib/social';
 import { useSocial } from '@/state/SocialProvider';
 import { colors, display, font, radius } from '@/theme';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 type Target = { kind: 'short' | 'post'; id: string };
 
-/** Round avatar with the person's initial on their colour. */
+/** Round avatar with the person's initial: orange for you, navy for everyone else. */
 export function Avatar({ person, size = 36, ring }: { person?: Person; size?: number; ring?: boolean }) {
+  const isMe = person?.id === ME;
   return (
     <View
       style={[
         s.avatar,
-        { width: size, height: size, borderRadius: size / 2, backgroundColor: person?.color ?? colors.cardRaised },
+        { width: size, height: size, borderRadius: size / 2, backgroundColor: isMe ? colors.brand : colors.surfaceHigh },
+        !isMe && { borderWidth: 1, borderColor: colors.border },
         ring && { borderWidth: 2, borderColor: colors.bg },
       ]}
     >
-      <Text style={[s.avatarText, { fontSize: size * 0.46 }]}>{(person?.name[0] ?? '?').toUpperCase()}</Text>
+      <Text style={[s.avatarText, { fontSize: size * 0.46, color: isMe ? colors.onBrand : colors.text }]}>{(person?.name[0] ?? '?').toUpperCase()}</Text>
     </View>
   );
 }
@@ -255,7 +257,7 @@ const s = StyleSheet.create({
     right: 0,
     bottom: 0,
     maxHeight: '85%',
-    backgroundColor: '#0E1528',
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 26,
     borderTopRightRadius: 26,
     borderWidth: 1,
@@ -263,7 +265,7 @@ const s = StyleSheet.create({
     borderColor: colors.border,
     paddingTop: 8,
   },
-  grabber: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: 'rgba(228,228,230,0.25)', marginBottom: 6 },
+  grabber: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: 'rgba(244,246,251,0.25)', marginBottom: 6 },
   sheetHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 18, paddingVertical: 10 },
   sheetTitle: { fontFamily: display, color: colors.text, fontSize: 22, fontWeight: '700' },
 
@@ -272,9 +274,9 @@ const s = StyleSheet.create({
   comment: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
   commentHead: { fontFamily: font, color: colors.text, fontSize: 13, fontWeight: '800' },
   commentTime: { color: colors.faint, fontWeight: '600' },
-  commentText: { fontFamily: font, color: '#CDD1DB', fontSize: 14, lineHeight: 20, fontWeight: '500', marginTop: 2 },
+  commentText: { fontFamily: font, color: colors.text, fontSize: 14, lineHeight: 20, fontWeight: '500', marginTop: 2 },
   commentLike: { alignItems: 'center', gap: 2, paddingTop: 2, minWidth: 24 },
-  commentLikes: { fontFamily: font, color: colors.faint, fontSize: 10, fontWeight: '700' },
+  commentLikes: { fontFamily: font, color: colors.faint, fontSize: 11.5, fontWeight: '700' },
   inputRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.border },
   input: { outlineWidth: 0, flex: 1, minWidth: 0, fontFamily: font, color: colors.text, fontSize: 15, fontWeight: '600', paddingVertical: 10, paddingHorizontal: 14, borderRadius: 20, backgroundColor: colors.card },
   sendBtn: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.frost },

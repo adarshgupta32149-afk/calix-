@@ -120,13 +120,13 @@ export default function CompeteScreen() {
 
 const s = StyleSheet.create({
   liveRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  kicker: { fontFamily: font, color: colors.onFrostMuted, fontSize: 12, fontWeight: '800', letterSpacing: 1 },
+  kicker: { fontFamily: font, color: colors.onBrandMuted, fontSize: 12, fontWeight: '800', letterSpacing: 1 },
   challenge: { fontFamily: display, color: colors.onFrost, fontSize: 40, lineHeight: 40, fontWeight: '700' },
   sub: { fontFamily: font, color: colors.onFrostMuted, fontSize: 13, fontWeight: '600', lineHeight: 18 },
   timer: { flexDirection: 'row', gap: 8, marginTop: 4 },
   timeBox: { flex: 1, backgroundColor: colors.navy, borderRadius: 14, paddingVertical: 10, alignItems: 'center' },
   timeNum: { fontFamily: display, color: colors.text, fontSize: 28, lineHeight: 30, fontWeight: '600', fontVariant: ['tabular-nums'] },
-  timeLabel: { fontFamily: font, color: colors.muted, fontSize: 10, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.6 },
+  timeLabel: { fontFamily: font, color: colors.muted, fontSize: 11.5, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.6 },
   step: { flexDirection: 'row', gap: 14, paddingVertical: 14, alignItems: 'flex-start' },
   stepLine: { borderTopWidth: 1, borderTopColor: colors.border },
   stepIcon: { width: 36, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.cardRaised },

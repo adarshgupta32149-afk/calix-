@@ -9,11 +9,12 @@ import type { Period } from '@/lib/time';
 import { colors, display, font, radius } from '@/theme';
 
 const TONES: Record<PosterTone, { bg: readonly [string, string, ...string[]]; ink: string; soft: string; light: boolean }> = {
-  frost: { bg: ['#ECECEC', '#DCDCDD', '#C6C6CA'], ink: '#0B1324', soft: '#4A5163', light: true },
-  navy: { bg: ['#1A2A55', '#0B1324'], ink: '#E4E4E6', soft: '#9AA6C2', light: false },
-  ink: { bg: ['#2B3B66', '#121B33'], ink: '#E4E4E6', soft: '#9AA6C2', light: false },
-  gold: { bg: ['#E9DDB9', '#C9B98C'], ink: '#231B05', soft: '#5A4B22', light: true },
-  ember: { bg: ['#FFB386', '#E9733A'], ink: '#2A1408', soft: '#5E2E12', light: true },
+  // Four looks, all from the colour system: warm paper, navy, gold (rank) and the brand orange.
+  frost: { bg: ['#F7F3ED', '#ECE5DA'], ink: colors.onLight, soft: '#5B4A3C', light: true },
+  navy: { bg: ['#1C2950', '#0E1730'], ink: colors.text, soft: colors.muted, light: false },
+  ink: { bg: ['#22325E', '#121C3A'], ink: colors.text, soft: colors.muted, light: false },
+  gold: { bg: ['#FFD65C', '#FFBA24'], ink: colors.onGold, soft: '#5A4100', light: true },
+  ember: { bg: ['#FF6A2E', '#E8440E'], ink: colors.onBrand, soft: colors.onBrandMuted, light: true },
 };
 
 const AUTO_MS = 4800;
@@ -85,7 +86,7 @@ export function PosterCarousel({ posters, period }: { posters: Poster[]; period:
               key={p.id}
               style={[
                 s.dot,
-                { backgroundColor: lightDots ? 'rgba(11,19,36,0.28)' : 'rgba(228,228,230,0.4)' },
+                { backgroundColor: lightDots ? 'rgba(11,19,36,0.28)' : 'rgba(244,246,251,0.4)' },
                 i === index && { width: 18, backgroundColor: lightDots ? colors.onFrost : colors.text },
               ]}
             />
@@ -123,8 +124,8 @@ const s = StyleSheet.create({
   poster: { flex: 1, padding: 20, justifyContent: 'space-between' },
   topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   badge: { paddingHorizontal: 9, paddingVertical: 5, borderRadius: 999 },
-  badgeText: { fontFamily: font, fontSize: 10, fontWeight: '800', letterSpacing: 1 },
-  sample: { fontFamily: font, fontSize: 10, fontWeight: '700' },
+  badgeText: { fontFamily: font, fontSize: 11.5, fontWeight: '800', letterSpacing: 1 },
+  sample: { fontFamily: font, fontSize: 11.5, fontWeight: '700' },
   mark: { position: 'absolute', right: -6, top: 4, fontFamily: display, fontSize: 150, lineHeight: 160, fontWeight: '700', opacity: 0.08 },
   headline: { fontFamily: display, fontSize: 44, lineHeight: 42, fontWeight: '700', letterSpacing: 0.2 },
   caption: { fontFamily: font, fontSize: 14, fontWeight: '600' },

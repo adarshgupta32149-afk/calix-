@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router, type Href } from 'expo-router';
+import { router, usePathname, type Href } from 'expo-router';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ComponentProps, type ReactNode } from 'react';
 import { Animated, BackHandler, Easing, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -23,14 +23,15 @@ interface MenuContextValue {
 const MenuContext = createContext<MenuContextValue>({ open: () => {}, close: () => {}, isOpen: false });
 export const useMenu = () => useContext(MenuContext);
 
-const ITEMS: { id: string; icon: IconName; href: Href; color: string }[] = [
-  { id: 'skills', icon: 'git-network-outline', href: '/skills', color: colors.glow },
-  { id: 'ranking', icon: 'podium-outline', href: '/ranking', color: colors.gold },
-  { id: 'compete', icon: 'trophy-outline', href: '/compete', color: colors.ember },
-  { id: 'history', icon: 'time-outline', href: '/history', color: colors.sky },
-  { id: 'records', icon: 'stats-chart-outline', href: '/records', color: '#86D4F5' },
-  { id: 'profile', icon: 'person-outline', href: '/profile', color: colors.violet },
-  { id: 'language', icon: 'globe-outline', href: '/language', color: '#F2A7C3' },
+/** One look for every row; the page you are on is the only orange tile. */
+const ITEMS: { id: string; icon: IconName; href: Href & string }[] = [
+  { id: 'skills', icon: 'git-network-outline', href: '/skills' },
+  { id: 'ranking', icon: 'podium-outline', href: '/ranking' },
+  { id: 'compete', icon: 'trophy-outline', href: '/compete' },
+  { id: 'history', icon: 'time-outline', href: '/history' },
+  { id: 'records', icon: 'stats-chart-outline', href: '/records' },
+  { id: 'profile', icon: 'person-outline', href: '/profile' },
+  { id: 'language', icon: 'globe-outline', href: '/language' },
 ];
 
 /**
@@ -117,6 +118,7 @@ function MenuPanel({ progress, onNavigate }: { progress: Animated.Value; onNavig
   const insets = useSafeAreaInsets();
   const { state, access } = useAppState();
   const { t } = useT();
+  const pathname = usePathname();
   const name = state.profile.displayName.trim();
   return (
     <View style={[s.panelInner, { paddingTop: insets.top + 28, paddingBottom: insets.bottom + 24 }]}>
@@ -141,8 +143,8 @@ function MenuPanel({ progress, onNavigate }: { progress: Animated.Value; onNavig
                 accessibilityRole="button"
                 accessibilityLabel={t(`menu.${item.id}` as Key)}
               >
-                <View style={[s.itemIcon, { backgroundColor: `${item.color}1F`, borderColor: `${item.color}40` }]}>
-                  <Ionicons name={item.icon} size={19} color={item.color} />
+                <View style={[s.itemIcon, pathname.startsWith(item.href) && s.itemIconOn]}>
+                  <Ionicons name={item.icon} size={19} color={pathname.startsWith(item.href) ? colors.onBrand : colors.text} />
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={s.itemLabel}>{t(`menu.${item.id}` as Key)}</Text>
@@ -183,10 +185,11 @@ const s = StyleSheet.create({
   brand: { fontFamily: display, color: colors.text, fontSize: 36, fontWeight: '700', letterSpacing: 0.5 },
   brandSub: { fontFamily: font, color: colors.muted, fontSize: 13, fontWeight: '600' },
   item: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, paddingHorizontal: 8, borderRadius: radius.sm + 2 },
-  itemIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border },
+  itemIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceRaised, borderWidth: 1, borderColor: colors.border },
+  itemIconOn: { backgroundColor: colors.brand, borderColor: colors.brand },
   itemLabel: { fontFamily: font, color: colors.text, fontSize: 16, fontWeight: '700' },
   itemHint: { fontFamily: font, color: colors.faint, fontSize: 12, fontWeight: '600' },
   pass: { borderRadius: radius.md, padding: 16, gap: 2 },
   passKicker: { fontFamily: font, color: colors.onFrostMuted, fontSize: 12, fontWeight: '700', letterSpacing: 0.6, textTransform: 'uppercase' },
-  passTitle: { fontFamily: display, color: colors.onFrost, fontSize: 24, fontWeight: '600' },
+  passTitle: { fontFamily: display, color: colors.onFrost, fontSize: 26, fontWeight: '700', textTransform: 'uppercase' },
 });

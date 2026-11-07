@@ -195,14 +195,14 @@ const s = StyleSheet.create({
     paddingHorizontal: 6,
     borderRadius: 7,
   },
-  shortBadgeText: { fontFamily: font, color: colors.onFrost, fontSize: 10, fontWeight: '800' },
+  shortBadgeText: { fontFamily: font, color: colors.onFrost, fontSize: 11.5, fontWeight: '800' },
   shortBottom: { position: 'absolute', left: 10, right: 10, bottom: 10, gap: 3 },
   shortTitle: { fontFamily: font, color: colors.text, fontSize: 12, lineHeight: 16, fontWeight: '800' },
-  shortMeta: { fontFamily: font, color: colors.muted, fontSize: 10, fontWeight: '700' },
+  shortMeta: { fontFamily: font, color: colors.muted, fontSize: 11.5, fontWeight: '700' },
 
   featureArticle: { aspectRatio: 4 / 4.4, borderRadius: radius.lg, overflow: 'hidden', backgroundColor: colors.navyPanel, borderWidth: 1, borderColor: colors.border },
   articleFeatureTitle: { fontFamily: display, color: colors.text, fontSize: 32, lineHeight: 33, fontWeight: '700' },
-  featureDek: { fontFamily: font, color: '#C9CDD8', fontSize: 13, lineHeight: 18, fontWeight: '600' },
+  featureDek: { fontFamily: font, color: colors.muted, fontSize: 13, lineHeight: 18, fontWeight: '600' },
 
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 10, borderRadius: radius.md, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border },
   rowThumb: { width: 84, height: 84, borderRadius: 14, backgroundColor: colors.navyPanel },

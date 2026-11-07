@@ -169,7 +169,7 @@ export default function WorkoutDetailScreen() {
 
 const s = StyleSheet.create({
   kicker: { fontFamily: font, color: colors.ember, fontSize: 12, fontWeight: '800', letterSpacing: 0.8, textTransform: 'uppercase' },
-  glow: { position: 'absolute', left: 10, right: 10, top: 20, bottom: -10, borderRadius: 40, backgroundColor: 'rgba(255,154,98,0.22)' },
+  glow: { position: 'absolute', left: 10, right: 10, top: 20, bottom: -10, borderRadius: 40, backgroundColor: 'rgba(255,90,31,0.22)' },
   unlockHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   badge: { width: 34, height: 34, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.onFrost },
   unlockKicker: { fontFamily: font, color: colors.onFrostMuted, fontSize: 12, fontWeight: '800', letterSpacing: 0.6, textTransform: 'uppercase' },

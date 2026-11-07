@@ -53,7 +53,7 @@ const s = StyleSheet.create({
   },
   dateTile: { width: 48, height: 52, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.cardRaised },
   day: { fontFamily: display, color: colors.text, fontSize: 24, lineHeight: 26, fontWeight: '700' },
-  weekday: { fontFamily: font, color: colors.muted, fontSize: 10, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.5 },
+  weekday: { fontFamily: font, color: colors.muted, fontSize: 11.5, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.5 },
   names: { fontFamily: font, color: colors.text, fontSize: 15, fontWeight: '700' },
   meta: { fontFamily: font, color: colors.muted, fontSize: 12, fontWeight: '600' },
 });

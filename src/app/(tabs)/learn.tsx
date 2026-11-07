@@ -122,7 +122,7 @@ export default function LearnScreen() {
 
       <Rise delay={110}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={s.chipsWrap} contentContainerStyle={s.chips}>
-          {([{ id: 'all', label: 'All', color: colors.frost }, ...CATEGORIES] as const).map((c) => {
+          {([{ id: 'all', label: 'All', color: colors.learn }, ...CATEGORIES] as const).map((c) => {
             const label = t(`learn.cat.${c.id}` as Key);
             const on = filter === c.id;
             return (
@@ -136,7 +136,6 @@ export default function LearnScreen() {
                 style={[s.chip, on && { backgroundColor: c.color, borderColor: c.color }]}
                 accessibilityLabel={`${t('common.show')} ${label}`}
               >
-                {c.id !== 'all' && <View style={[s.chipDot, { backgroundColor: on ? colors.onFrost : c.color }]} />}
                 <Text style={[s.chipText, on && { color: colors.onFrost }]}>{label}</Text>
               </PressScale>
             );
@@ -191,13 +190,13 @@ export default function LearnScreen() {
 
 const s = StyleSheet.create({
   headRow: { flexDirection: 'row', alignItems: 'flex-end' },
-  kicker: { fontFamily: font, color: colors.glow, fontSize: 12, fontWeight: '800', letterSpacing: 0.8, textTransform: 'uppercase' },
+  kicker: { fontFamily: font, color: colors.learn, fontSize: 12, fontWeight: '800', letterSpacing: 0.8, textTransform: 'uppercase' },
   headBadge: { width: 40, height: 40, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.glow, marginBottom: 6 },
 
-  picked: { borderRadius: radius.lg, padding: 16, gap: 12, borderWidth: 1, borderColor: 'rgba(158,194,255,0.22)' },
+  picked: { borderRadius: radius.lg, padding: 16, gap: 12, borderWidth: 1, borderColor: 'rgba(31,209,224,0.22)' },
   pickedHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   pickedIcon: { width: 38, height: 38, borderRadius: 13, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.glow },
-  pickedKicker: { fontFamily: font, color: colors.glow, fontSize: 11, fontWeight: '800', letterSpacing: 0.6, textTransform: 'uppercase' },
+  pickedKicker: { fontFamily: font, color: colors.learn, fontSize: 11, fontWeight: '800', letterSpacing: 0.6, textTransform: 'uppercase' },
   pickedTitle: { fontFamily: display, color: colors.text, fontSize: 24, lineHeight: 26, fontWeight: '700' },
   pickedRow: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 8, borderRadius: 16, backgroundColor: 'rgba(7,11,22,0.35)' },
   pickedThumb: { width: 76, height: 52, borderRadius: 10 },

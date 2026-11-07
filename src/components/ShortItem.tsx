@@ -146,7 +146,7 @@ export function ShortItem({
     <View style={[s.item, { height }]}>
       {poster && <Image source={poster} style={StyleSheet.absoluteFill} resizeMode="cover" blurRadius={18} />}
       <VideoView player={player} style={StyleSheet.absoluteFill} contentFit="cover" nativeControls={false} />
-      <LinearGradient colors={['rgba(0,0,0,0.35)', 'rgba(0,0,0,0)', 'rgba(0,0,0,0)', 'rgba(0,0,0,0.75)']} locations={[0, 0.18, 0.55, 1]} style={StyleSheet.absoluteFill} pointerEvents="none" />
+      <LinearGradient colors={['rgba(0,0,0,0.4)', 'rgba(0,0,0,0)', 'rgba(0,0,0,0)', 'rgba(0,0,0,0.88)']} locations={[0, 0.18, 0.45, 1]} style={StyleSheet.absoluteFill} pointerEvents="none" />
 
       <Pressable style={StyleSheet.absoluteFill} onPress={onTap} accessibilityLabel={paused ? t('shorts.play') : t('shorts.pause')} />
 
@@ -211,7 +211,7 @@ const s = StyleSheet.create({
 
   railCol: { position: 'absolute', right: 10, alignItems: 'center', gap: 16 },
   railAvatar: { marginBottom: 6 },
-  follow: { position: 'absolute', bottom: -7, alignSelf: 'center', width: 20, height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.heart },
+  follow: { position: 'absolute', bottom: -7, alignSelf: 'center', width: 20, height: 20, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.brand },
   rail: { alignItems: 'center', gap: 2, minWidth: 48 },
   railShadow: { textShadowColor: 'rgba(0,0,0,0.45)', textShadowRadius: 8, textShadowOffset: { width: 0, height: 1 } },
   railCount: { fontFamily: font, color: '#fff', fontSize: 12, fontWeight: '800', textShadowColor: 'rgba(0,0,0,0.5)', textShadowRadius: 6 },
@@ -219,11 +219,11 @@ const s = StyleSheet.create({
   meta: { position: 'absolute', left: 16, right: 84, gap: 6 },
   authorRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   handle: { fontFamily: font, color: '#fff', fontSize: 15, fontWeight: '800' },
-  when: { fontFamily: font, color: 'rgba(255,255,255,0.7)', fontSize: 13, fontWeight: '600' },
+  when: { fontFamily: font, color: 'rgba(255,255,255,0.82)', fontSize: 13, fontWeight: '600' },
   sample: { paddingVertical: 2, paddingHorizontal: 7, borderRadius: 6, backgroundColor: 'rgba(255,255,255,0.18)' },
-  sampleText: { fontFamily: font, color: '#fff', fontSize: 10, fontWeight: '800' },
+  sampleText: { fontFamily: font, color: '#fff', fontSize: 11, fontWeight: '800' },
   caption: { fontFamily: font, color: '#fff', fontSize: 14, lineHeight: 20, fontWeight: '600' },
-  credit: { fontFamily: font, color: 'rgba(255,255,255,0.55)', fontSize: 11, fontWeight: '600' },
+  credit: { fontFamily: font, color: 'rgba(255,255,255,0.78)', fontSize: 12, fontWeight: '600' },
   sound: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingVertical: 5, paddingHorizontal: 10, borderRadius: 12, backgroundColor: 'rgba(0,0,0,0.35)' },
   soundText: { fontFamily: font, color: '#fff', fontSize: 12, fontWeight: '700' },
 

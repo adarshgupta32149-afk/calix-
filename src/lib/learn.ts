@@ -8,15 +8,18 @@
 
 export type LearnCategory = 'basics' | 'pull' | 'balance' | 'statics' | 'core' | 'legs' | 'mobility' | 'recovery';
 
+/** Learning is teal across the app; categories are told apart by their names. */
+const LEARN_COLOR = '#1FD1E0';
+
 export const CATEGORIES: { id: LearnCategory; label: string; color: string }[] = [
-  { id: 'basics', label: 'Basics', color: '#E4E4E6' },
-  { id: 'pull', label: 'Pull', color: '#FFB38A' },
-  { id: 'balance', label: 'Balance', color: '#F2A7C3' },
-  { id: 'statics', label: 'Statics', color: '#E3C77A' },
-  { id: 'core', label: 'Core', color: '#B9A4FF' },
-  { id: 'legs', label: 'Legs', color: '#FF9A8A' },
-  { id: 'mobility', label: 'Mobility', color: '#86D4F5' },
-  { id: 'recovery', label: 'Recovery', color: '#F5B971' },
+  { id: 'basics', label: 'Basics', color: LEARN_COLOR },
+  { id: 'pull', label: 'Pull', color: LEARN_COLOR },
+  { id: 'balance', label: 'Balance', color: LEARN_COLOR },
+  { id: 'statics', label: 'Statics', color: LEARN_COLOR },
+  { id: 'core', label: 'Core', color: LEARN_COLOR },
+  { id: 'legs', label: 'Legs', color: LEARN_COLOR },
+  { id: 'mobility', label: 'Mobility', color: LEARN_COLOR },
+  { id: 'recovery', label: 'Recovery', color: LEARN_COLOR },
 ];
 
 export const categoryOf = (id: LearnCategory) => CATEGORIES.find((c) => c.id === id)!;

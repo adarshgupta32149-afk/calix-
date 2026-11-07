@@ -112,7 +112,7 @@ export default function MessagesScreen() {
 }
 
 const s = StyleSheet.create({
-  kicker: { fontFamily: font, color: colors.glow, fontSize: 12, fontWeight: '800', letterSpacing: 0.8, textTransform: 'uppercase' },
+  kicker: { fontFamily: font, color: colors.brandText, fontSize: 12, fontWeight: '800', letterSpacing: 0.8, textTransform: 'uppercase' },
   search: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, borderRadius: radius.md, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border },
   searchInput: { outlineWidth: 0, flex: 1, minWidth: 0, fontFamily: font, color: colors.text, fontSize: 15, fontWeight: '600', paddingVertical: 12 },
   label: { fontFamily: font, color: colors.muted, fontSize: 12, fontWeight: '800', letterSpacing: 0.6, textTransform: 'uppercase', paddingHorizontal: 6 },
@@ -120,11 +120,11 @@ const s = StyleSheet.create({
   online: { position: 'absolute', right: 2, bottom: 2, width: 14, height: 14, borderRadius: 7, backgroundColor: colors.live, borderWidth: 2.5, borderColor: colors.bg },
   personName: { fontFamily: font, color: colors.text, fontSize: 12, fontWeight: '700' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 10, paddingHorizontal: 8, borderRadius: radius.md },
-  name: { fontFamily: font, color: '#C9CDD8', fontSize: 15, fontWeight: '800' },
+  name: { fontFamily: font, color: colors.text, fontSize: 15, fontWeight: '800' },
   preview: { fontFamily: font, color: colors.faint, fontSize: 13, fontWeight: '600' },
   previewUnread: { color: colors.text, fontWeight: '800' },
-  badge: { minWidth: 22, height: 22, paddingHorizontal: 6, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.glow },
-  badgeText: { fontFamily: font, color: colors.onFrost, fontSize: 12, fontWeight: '800' },
+  badge: { minWidth: 22, height: 22, paddingHorizontal: 6, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.heartFill },
+  badgeText: { fontFamily: font, color: colors.onHeart, fontSize: 12, fontWeight: '800' },
   empty: { fontFamily: font, color: colors.muted, fontSize: 14, fontWeight: '600', textAlign: 'center', paddingVertical: 30 },
   footer: { fontFamily: font, color: colors.faint, fontSize: 11, fontWeight: '600', textAlign: 'center', marginTop: 18 },
 });

@@ -8,7 +8,7 @@ import { MenuShell } from '@/components/SideMenu';
 import { I18nProvider } from '@/i18n';
 import { AppStateProvider } from '@/state/AppStateProvider';
 import { SocialProvider } from '@/state/SocialProvider';
-import { colors, display, font } from '@/theme';
+import { colors, display, displayFace, font } from '@/theme';
 
 // Keep the splash screen up until the fonts have loaded, so text never jumps between fonts.
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -46,7 +46,7 @@ export default function RootLayout() {
       ],
     },
     {
-      fontFamily: display,
+      fontFamily: displayFace,
       fontDefinitions: [
         {
           path: require('@expo-google-fonts/barlow-condensed/500Medium/BarlowCondensed_500Medium.ttf'),

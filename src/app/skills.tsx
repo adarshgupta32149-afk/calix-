@@ -260,7 +260,7 @@ const s = StyleSheet.create({
     borderRadius: radius.md,
     backgroundColor: colors.card,
     borderWidth: 1,
-    borderColor: 'rgba(255,154,98,0.35)',
+    borderColor: 'rgba(255,90,31,0.35)',
     gap: 6,
   },
   bodyTop: { flexDirection: 'row', alignItems: 'center', gap: 8 },

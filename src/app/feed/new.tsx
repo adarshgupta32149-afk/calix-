@@ -114,7 +114,7 @@ export default function NewPostScreen() {
 
 const s = StyleSheet.create({
   content: { paddingHorizontal: 22, gap: 22 },
-  kicker: { fontFamily: font, color: '#F2A7C3', fontSize: 12, fontWeight: '800', letterSpacing: 0.8, textTransform: 'uppercase' },
+  kicker: { fontFamily: font, color: colors.brandText, fontSize: 12, fontWeight: '800', letterSpacing: 0.8, textTransform: 'uppercase' },
   label: { fontFamily: font, color: colors.muted, fontSize: 12, fontWeight: '800', letterSpacing: 0.6, textTransform: 'uppercase' },
   spaces: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   space: { paddingVertical: 8, paddingHorizontal: 13, borderRadius: radius.pill, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border },

@@ -52,7 +52,6 @@ export default function FeedScreen() {
             const on = space === c.id;
             return (
               <PressScale key={c.id} onPress={() => setSpace(c.id)} style={[s.chip, on && { backgroundColor: c.color, borderColor: c.color }]} accessibilityLabel={`${t('common.show')} ${label}`}>
-                {c.id !== 'all' && <View style={[s.chipDot, { backgroundColor: on ? colors.onFrost : c.color }]} />}
                 <Text style={[s.chipText, on && { color: colors.onFrost }]}>{label}</Text>
               </PressScale>
             );
@@ -128,7 +127,7 @@ export default function FeedScreen() {
 
 const s = StyleSheet.create({
   headRow: { flexDirection: 'row', alignItems: 'flex-end', paddingHorizontal: 6 },
-  kicker: { fontFamily: font, color: '#F2A7C3', fontSize: 12, fontWeight: '800', letterSpacing: 0.8, textTransform: 'uppercase' },
+  kicker: { fontFamily: font, color: colors.brandText, fontSize: 12, fontWeight: '800', letterSpacing: 0.8, textTransform: 'uppercase' },
   newBtn: { width: 44, height: 44, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.frost, marginBottom: 4 },
   chipsWrap: { marginHorizontal: -16 },
   chips: { gap: 8, paddingHorizontal: 22 },

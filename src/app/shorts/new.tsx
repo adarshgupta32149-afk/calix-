@@ -171,8 +171,8 @@ export default function NewShortScreen() {
 
 const s = StyleSheet.create({
   content: { paddingHorizontal: 22, gap: 22 },
-  kicker: { fontFamily: font, color: colors.ember, fontSize: 12, fontWeight: '800', letterSpacing: 0.8, textTransform: 'uppercase' },
-  pickCard: { alignItems: 'center', gap: 6, paddingVertical: 34, borderRadius: radius.lg, backgroundColor: colors.card, borderWidth: 1.5, borderStyle: 'dashed', borderColor: 'rgba(228,228,230,0.22)' },
+  kicker: { fontFamily: font, color: colors.brandText, fontSize: 12, fontWeight: '800', letterSpacing: 0.8, textTransform: 'uppercase' },
+  pickCard: { alignItems: 'center', gap: 6, paddingVertical: 34, borderRadius: radius.lg, backgroundColor: colors.surfaceRaised, borderWidth: 1, borderColor: colors.border },
   pickCardAlt: { paddingVertical: 22, borderStyle: 'solid', borderWidth: 1, borderColor: colors.border },
   pickIcon: { width: 60, height: 60, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.frost, marginBottom: 6 },
   pickTitle: { fontFamily: display, color: colors.text, fontSize: 26, fontWeight: '700' },

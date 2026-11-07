@@ -151,7 +151,7 @@ const s = StyleSheet.create({
 
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   shortTag: { flexDirection: 'row', alignItems: 'center', gap: 3, backgroundColor: colors.glow, paddingVertical: 2, paddingHorizontal: 7, borderRadius: 7 },
-  shortTagText: { fontFamily: font, color: colors.onFrost, fontSize: 10, fontWeight: '800' },
+  shortTagText: { fontFamily: font, color: colors.onFrost, fontSize: 11.5, fontWeight: '800' },
   title: { fontFamily: display, color: colors.text, fontSize: 34, lineHeight: 36, fontWeight: '700' },
   channelRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   channelMark: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.cardRaised, borderWidth: 1, borderColor: colors.border },
@@ -171,7 +171,7 @@ const s = StyleSheet.create({
     borderRadius: 14,
     backgroundColor: colors.glowSoft,
     borderWidth: 1,
-    borderColor: 'rgba(158,194,255,0.3)',
+    borderColor: 'rgba(31,209,224,0.3)',
   },
   ladderText: { fontFamily: font, color: colors.glow, fontSize: 15, fontWeight: '800' },
 

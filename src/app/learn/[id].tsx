@@ -276,7 +276,7 @@ const s = StyleSheet.create({
   metaDot: { color: colors.faint, fontSize: 12 },
   metaText: { fontFamily: font, color: colors.muted, fontSize: 12, fontWeight: '700' },
   title: { fontFamily: display, color: colors.text, fontSize: 40, lineHeight: 41, fontWeight: '700' },
-  dek: { fontFamily: font, color: '#C3C8D4', fontSize: 16, lineHeight: 23, fontWeight: '600' },
+  dek: { fontFamily: font, color: colors.muted, fontSize: 16, lineHeight: 23, fontWeight: '600' },
   byline: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingTop: 4 },
   sourceMark: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   sourceInitial: { fontFamily: display, color: colors.onFrost, fontSize: 20, fontWeight: '700' },
@@ -286,7 +286,7 @@ const s = StyleSheet.create({
   blockHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   blockBar: { width: 4, height: 20, borderRadius: 2 },
   blockTitle: { fontFamily: display, color: colors.text, fontSize: 26, lineHeight: 28, fontWeight: '700' },
-  para: { fontFamily: font, color: '#CDD1DB', fontSize: 15.5, lineHeight: 25, fontWeight: '500' },
+  para: { fontFamily: font, color: colors.text, fontSize: 15.5, lineHeight: 25, fontWeight: '500' },
 
   step: { flexDirection: 'row', gap: 14 },
   stepRail: { width: 30, alignItems: 'center' },
@@ -307,15 +307,15 @@ const s = StyleSheet.create({
 
   takeaway: { flexDirection: 'row', gap: 12 },
   takeawayDot: { width: 8, height: 8, borderRadius: 4, marginTop: 7, backgroundColor: colors.gold },
-  takeawayText: { flex: 1, fontFamily: font, color: '#CDD1DB', fontSize: 15, lineHeight: 22, fontWeight: '600' },
+  takeawayText: { flex: 1, fontFamily: font, color: colors.text, fontSize: 15, lineHeight: 22, fontWeight: '600' },
 
-  tryCard: { borderRadius: radius.lg, padding: 18, gap: 10, borderWidth: 1, borderColor: 'rgba(158,194,255,0.22)' },
+  tryCard: { borderRadius: radius.lg, padding: 18, gap: 10, borderWidth: 1, borderColor: 'rgba(31,209,224,0.22)' },
   tryHead: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   tryKicker: { fontFamily: font, color: colors.glow, fontSize: 12, fontWeight: '800', letterSpacing: 0.6, textTransform: 'uppercase' },
   tryText: { fontFamily: font, color: colors.text, fontSize: 15, lineHeight: 22, fontWeight: '700' },
   tryActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 },
   tryBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 12, backgroundColor: colors.glow },
-  tryBtnGhost: { backgroundColor: 'rgba(158,194,255,0.12)', borderWidth: 1, borderColor: 'rgba(158,194,255,0.3)' },
+  tryBtnGhost: { backgroundColor: 'rgba(31,209,224,0.12)', borderWidth: 1, borderColor: 'rgba(31,209,224,0.3)' },
   tryBtnText: { fontFamily: font, color: colors.onFrost, fontSize: 13, fontWeight: '800' },
 
   note: { flexDirection: 'row', gap: 8, padding: 12, borderRadius: 12, backgroundColor: colors.card },

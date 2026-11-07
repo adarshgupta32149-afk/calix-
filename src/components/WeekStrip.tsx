@@ -21,7 +21,7 @@ export function WeekStrip({ workouts, now, tone = 'glass' }: { workouts: Workout
         const future = day > now && !isToday;
         return (
           <View key={i} style={s.col}>
-            <Text style={[s.letter, tint && { color: 'rgba(158,194,255,0.6)' }, isToday && { color: colors.text }]}>
+            <Text style={[s.letter, tint && { color: colors.faint }, isToday && { color: colors.text }]}>
               {day.toLocaleDateString(undefined, { weekday: 'narrow' })}
             </Text>
             <View style={[s.dot, tint && s.dotTint, did && (tint ? s.doneTint : s.done), isToday && !did && s.today, future && { opacity: 0.4 }]} />
@@ -36,9 +36,9 @@ const s = StyleSheet.create({
   row: { flexDirection: 'row', justifyContent: 'space-between' },
   col: { alignItems: 'center', gap: 6, flex: 1 },
   letter: { fontFamily: font, color: colors.faint, fontSize: 11, fontWeight: '700' },
-  dot: { width: 22, height: 22, borderRadius: 11, backgroundColor: 'rgba(228,228,230,0.07)', borderWidth: 1, borderColor: colors.border },
+  dot: { width: 22, height: 22, borderRadius: 11, backgroundColor: 'rgba(244,246,251,0.07)', borderWidth: 1, borderColor: colors.border },
   done: { backgroundColor: colors.frost, borderColor: colors.frost },
-  dotTint: { backgroundColor: 'rgba(158,194,255,0.08)', borderColor: 'rgba(158,194,255,0.22)' },
+  dotTint: { backgroundColor: colors.surfaceHigh, borderColor: colors.border },
   doneTint: { backgroundColor: colors.glow, borderColor: colors.glow },
   today: { borderColor: colors.ember, borderWidth: 2 },
 });

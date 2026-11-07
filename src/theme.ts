@@ -1,59 +1,100 @@
+import { Platform } from 'react-native';
+
 /**
- * Deep navy × frosted matte white, with a cool blue glow and a warm ember.
- * The whites are sampled from the frosted-glass reference: never pure white, so nothing glares.
- * Glow is for progress, learning and social (likes stay ember-red); ember is for live and
- * competition moments. Each Learn category also carries its own soft colour (see lib/learn.ts).
+ * Cali colour system: a deep navy canvas, one loud brand orange, and a few colours that each mean
+ * exactly one thing. Every text pair is checked by `node scripts/contrast.mjs`.
+ *
+ * Rules (keep to them; this is what stops the app looking generic):
+ * - Orange (`brand`) means "tap this", "selected", "progress" and "you". It is the only filled
+ *   button colour. Words in orange use `brandText`.
+ * - Red-pink (`heart`) means likes, unread counts and live. Nothing else.
+ * - Teal (`learn`) means learning: guides, videos, the Learn tab. Nothing else.
+ * - Gold means rank and Pro. Green (`success`) means done. Red (`danger`) means an error.
+ * - Everything else is navy surfaces and white text. No pastels, no violet, no rainbow per item;
+ *   colour comes from photos and from the one orange.
  */
 export const colors = {
+  // Canvas and solid surfaces, lightest last. Elevation is a lighter navy, never a see-through panel.
   bg: '#070B16',
-  /** Glass panel fill and edge (translucent frosted white over the navy glow). */
-  card: 'rgba(228,228,230,0.06)',
-  cardRaised: 'rgba(228,228,230,0.10)',
-  border: 'rgba(228,228,230,0.12)',
-  /** Solid navy for things that sit on frost (button on the hero, tab bar). */
+  surface: '#0F1730',
+  surfaceRaised: '#16203D',
+  surfaceHigh: '#1E2A4C',
+  /** Older names for the surfaces, kept so every screen picks up the new values. */
+  card: '#0F1730',
+  cardRaised: '#16203D',
+  border: '#26345A',
   navy: '#0B1324',
-  navyPanel: '#0E1424',
-  drawer: '#0B1122',
-  text: '#E4E4E6',
-  muted: '#8790A6',
-  faint: '#5E6782',
-  /** Frosted matte white: highlight, light area, soft shadow. */
-  frostHi: '#ECECEC',
-  frost: '#D9D9D9',
-  frostLo: '#C6C6CA',
-  /** Text and icons placed on frost. */
-  onFrost: '#0B1324',
-  onFrostMuted: '#4A5163',
-  // Kept for existing call sites: the accent is the frost white.
-  accent: '#D9D9D9',
-  accentInk: '#0B1324',
-  /** Warm accent for live states, countdowns and competition. */
-  ember: '#FF9A62',
-  emberSoft: 'rgba(255,154,98,0.14)',
-  /** Used sparingly: Pro badge and leaderboard ranks. */
-  gold: '#E3D3A6',
-  live: '#9FE3B7',
-  danger: '#F2A1A1',
-  dangerFill: 'rgba(242,161,161,0.08)',
-  blue: '#9DB4EA',
-  /** Cool blue accent that reads on navy, and its soft fill. */
-  glow: '#9EC2FF',
-  glowSoft: 'rgba(158,194,255,0.14)',
-  /** Like / heart red. */
-  heart: '#FF5A6E',
-  violet: '#B9A4FF',
-  sky: '#8AB4FF',
+  navyPanel: '#0F1730',
+  drawer: '#0B1324',
+
+  // Text.
+  text: '#F4F6FB',
+  muted: '#B3BCD0',
+  faint: '#929DB8',
+
+  // Brand orange: action, selection, progress.
+  brand: '#FF5A1F',
+  brandHi: '#FF8547',
+  brandLo: '#E0430B',
+  /** Orange for words (links, kickers, numbers) on navy. */
+  brandText: '#FF7A3D',
+  brandSoft: 'rgba(255,90,31,0.16)',
+  /** Ink on orange. */
+  onBrand: '#170802',
+  onBrandMuted: '#4A1704',
+
+  /** Older names: the old pale-grey accent ("frost") is now the orange. */
+  frostHi: '#FF8547',
+  frost: '#FF5A1F',
+  frostLo: '#E0430B',
+  onFrost: '#170802',
+  onFrostMuted: '#4A1704',
+  accent: '#FF5A1F',
+  accentInk: '#170802',
+  ember: '#FF7A3D',
+  emberSoft: 'rgba(255,90,31,0.16)',
+
+  // A light surface for poster cards (dark ink on it).
+  light: '#F2EEE8',
+  onLight: '#170802',
+
+  // Meaning colours.
+  heart: '#FF3B6B',
+  heartFill: '#D4114A',
+  onHeart: '#FFFFFF',
+  learn: '#1FD1E0',
+  learnSoft: 'rgba(31,209,224,0.14)',
+  onLearn: '#03181B',
+  gold: '#FFC93D',
+  onGold: '#1E1500',
+  success: '#3DDC84',
+  live: '#3DDC84',
+  danger: '#FF7272',
+  dangerFill: 'rgba(255,114,114,0.12)',
+
+  /** Older names for the old blue accents, now the learning teal. */
+  glow: '#1FD1E0',
+  glowSoft: 'rgba(31,209,224,0.14)',
+  blue: '#1FD1E0',
+  sky: '#1FD1E0',
+  violet: '#1FD1E0',
 };
 
-/** Lifted navy panel gradient, top-left lit, for featured cards. */
-export const panelGradient = ['#1D2A4C', '#141E3A', '#0D1529'] as const;
+/** A featured panel: navy, lit from the top left. */
+export const panelGradient = ['#1C2950', '#141E3C', '#0E1730'] as const;
 
-/** The frost gradient, from top-left light to bottom-right soft shadow. */
-export const frostGradient = [colors.frostHi, '#DCDCDD', colors.frostLo] as const;
+/** The brand fill. Solid on purpose: buttons and active states are never a gradient. */
+export const frostGradient = [colors.brand, colors.brand] as const;
 
 /** Body text: Manrope. Display (titles, numbers): Barlow Condensed. */
 export const font = 'Manrope';
-export const display = 'BarlowCondensed';
+/**
+ * `displayFace` is the name the font file is registered under; `display` is what text uses.
+ * Barlow Condensed only covers Latin. On the web a fallback stack keeps Cyrillic, Greek and other
+ * scripts in a bold condensed sans instead of the browser's default serif.
+ */
+export const displayFace = 'BarlowCondensed';
+export const display = Platform.OS === 'web' ? `${displayFace}, "Arial Narrow", "Roboto Condensed", "Noto Sans", system-ui, sans-serif` : displayFace;
 
 export const radius = { sm: 12, md: 18, lg: 24, pill: 999 };
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 };

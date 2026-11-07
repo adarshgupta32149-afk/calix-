@@ -85,15 +85,6 @@ export default function HomeScreen() {
       </Rise>
 
       <Rise delay={110}>
-        <WeatherCard data={local} now={now} />
-      </Rise>
-
-      <Rise delay={140}>
-        {/* Keyed by part of the day, so it starts fresh at the first poster when evening turns into night. */}
-        <PosterCarousel key={period} posters={posters} period={period} />
-      </Rise>
-
-      <Rise delay={210}>
         <FrostCard sheen>
           <View style={{ gap: 4 }}>
             <Text style={s.heroKicker}>{access.canLog ? t(`period.${period}.kicker` as Key) : t('home.trialEnded')}</Text>
@@ -116,7 +107,16 @@ export default function HomeScreen() {
         </FrostCard>
       </Rise>
 
-      <Rise delay={280}>
+      <Rise delay={180}>
+        {/* Keyed by part of the day, so it starts fresh at the first poster when evening turns into night. */}
+        <PosterCarousel key={period} posters={posters} period={period} />
+      </Rise>
+
+      <Rise delay={250}>
+        <WeatherCard data={local} now={now} />
+      </Rise>
+
+      <Rise delay={300}>
         <LinearGradient colors={panelGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.week}>
           <View style={s.weekHead}>
             <Text style={s.weekLabel}>{t('home.thisWeek')}</Text>
@@ -229,7 +229,7 @@ const s = StyleSheet.create({
   trialNote: { fontFamily: font, color: colors.onFrostMuted, fontSize: 12, fontWeight: '700' },
   statsRow: { flexDirection: 'row', alignItems: 'center' },
   statCol: { flex: 1, alignItems: 'center', gap: 2 },
-  week: { borderRadius: radius.lg, padding: 18, gap: 18, borderWidth: 1, borderColor: 'rgba(158,194,255,0.2)' },
+  week: { borderRadius: radius.lg, padding: 18, gap: 18, borderWidth: 1, borderColor: colors.border },
   weekHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   weekLabel: { fontFamily: font, color: colors.glow, fontSize: 12, fontWeight: '800', letterSpacing: 0.8, textTransform: 'uppercase' },
   weekAction: { fontFamily: font, color: colors.text, fontSize: 13, fontWeight: '800' },
@@ -246,7 +246,7 @@ const s = StyleSheet.create({
   pickVideoTitle: { fontFamily: font, color: colors.text, fontSize: 14, fontWeight: '700' },
   statNum: { fontFamily: display, color: colors.text, fontSize: 36, lineHeight: 38, fontWeight: '600', fontVariant: ['tabular-nums'] },
   statLabel: { fontFamily: font, color: colors.muted, fontSize: 12, fontWeight: '600' },
-  divider: { width: 1, height: 34, backgroundColor: 'rgba(158,194,255,0.22)' },
+  divider: { width: 1, height: 34, backgroundColor: colors.border },
   skillRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   skillName: { fontFamily: display, color: colors.text, fontSize: 30, lineHeight: 32, fontWeight: '600' },
   skillFrac: { fontFamily: display, color: colors.muted, fontSize: 20, fontWeight: '600' },

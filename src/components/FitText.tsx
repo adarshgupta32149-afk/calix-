@@ -43,7 +43,9 @@ function measureWeb(units: string[], style: TextStyle): number {
   if (typeof document === 'undefined') return 0;
   canvas ??= document.createElement('canvas').getContext('2d');
   if (!canvas) return 0;
-  canvas.font = `${style.fontStyle ?? 'normal'} ${style.fontWeight ?? '400'} ${style.fontSize ?? 16}px "${style.fontFamily ?? 'sans-serif'}", sans-serif`;
+  const family = style.fontFamily ?? 'sans-serif';
+  // A single family name is quoted; a fallback list (already comma-separated) is used as written.
+  canvas.font = `${style.fontStyle ?? 'normal'} ${style.fontWeight ?? '400'} ${style.fontSize ?? 16}px ${family.includes(',') ? family : `"${family}", sans-serif`}`;
   const spacing = style.letterSpacing ?? 0;
   return Math.max(...units.map((u) => canvas!.measureText(u).width + spacing * Array.from(u).length));
 }
@@ -58,7 +60,8 @@ export function FitText({ children, style, minScale = 0.5, ...rest }: Props) {
   const onLayout = (e: LayoutChangeEvent) => {
     rest.onLayout?.(e);
     if (Platform.OS !== 'web') return;
-    const widest = measureWeb(unbreakableUnits(children), { ...flat, fontSize: base });
+    const shown = flat.textTransform === 'uppercase' ? children.toLocaleUpperCase() : children;
+    const widest = measureWeb(unbreakableUnits(shown), { ...flat, fontSize: base });
     setWebScale(fitScale(widest, e.nativeEvent.layout.width - 2, minScale));
   };
   const onTextLayout = (e: TextLayoutEvent) => {

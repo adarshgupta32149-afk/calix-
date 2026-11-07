@@ -5,7 +5,7 @@ import { useT } from '@/i18n';
 import * as haptics from '@/lib/haptics';
 import { colors } from '@/theme';
 
-const TILES = [colors.frost, colors.glow, colors.ember, 'rgba(228,228,230,0.35)'];
+const TILES = [colors.brand, colors.text, 'rgba(244,246,251,0.4)', colors.brand];
 
 /**
  * The menu trigger: a 2×2 grid of rounded tiles in the app's colours, like an app launcher.

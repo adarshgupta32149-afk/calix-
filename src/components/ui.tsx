@@ -2,7 +2,6 @@ import { LinearGradient } from 'expo-linear-gradient';
 import type { ReactNode } from 'react';
 import {
   Animated,
-  ImageBackground,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -20,15 +19,9 @@ import { headingLineHeight } from '@/i18n/languages';
 import { colors, display, font, frostGradient, radius, space, TAB_BAR_SPACE } from '@/theme';
 import { PressScale, Sheen, useAnimatedProgress } from './motion';
 
-const backdrop = require('../../assets/images/backdrop.jpg');
-
-/** The fixed navy glow every screen sits on. It never moves, so glass panels need no live blur. */
+/** The flat navy canvas every screen sits on. Depth comes from solid lighter surfaces, not a glow. */
 export function Backdrop({ children }: { children: ReactNode }) {
-  return (
-    <ImageBackground source={backdrop} resizeMode="cover" style={styles.backdrop}>
-      {children}
-    </ImageBackground>
-  );
+  return <View style={styles.backdrop}>{children}</View>;
 }
 
 export function Screen({
@@ -81,12 +74,12 @@ export function Screen({
   );
 }
 
-/** Translucent frosted panel. */
+/** A solid navy panel, one step above the canvas. */
 export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   return <View style={[styles.card, style]}>{children}</View>;
 }
 
-/** Solid frosted matte-white panel for the one thing that matters on a screen, with an optional light sweep. */
+/** The one brand-orange panel on a screen (dark ink on it), with an optional light sweep. */
 export function FrostCard({ children, style, sheen = false }: { children: ReactNode; style?: StyleProp<ViewStyle>; sheen?: boolean }) {
   return (
     <LinearGradient colors={frostGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.frost, style]}>
@@ -155,7 +148,7 @@ export function Button({
   style?: StyleProp<ViewStyle>;
   icon?: ReactNode;
 }) {
-  const textColor = { primary: colors.onFrost, navy: colors.text, glass: colors.text, danger: colors.danger, ember: '#2A1408' }[variant];
+  const textColor = { primary: colors.onBrand, navy: colors.text, glass: colors.text, danger: colors.danger, ember: colors.onBrand }[variant];
   const inner = (
     <View style={styles.buttonRow}>
       {icon}
@@ -170,23 +163,17 @@ export function Button({
       accessibilityLabel={label}
       style={[compact && { alignSelf: 'flex-start' }, { opacity: disabled ? 0.4 : 1 }, style]}
     >
-      {variant === 'primary' ? (
-        <LinearGradient colors={frostGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.button}>
-          {inner}
-        </LinearGradient>
-      ) : (
-        <View
-          style={[
-            styles.button,
-            variant === 'navy' && { backgroundColor: colors.navy },
-            variant === 'glass' && styles.glassButton,
-            variant === 'danger' && { backgroundColor: colors.dangerFill, borderWidth: 1, borderColor: 'rgba(242,161,161,0.18)' },
-            variant === 'ember' && { backgroundColor: colors.ember },
-          ]}
-        >
-          {inner}
-        </View>
-      )}
+      <View
+        style={[
+          styles.button,
+          (variant === 'primary' || variant === 'ember') && { backgroundColor: colors.brand },
+          variant === 'navy' && { backgroundColor: colors.navy },
+          variant === 'glass' && styles.glassButton,
+          variant === 'danger' && { backgroundColor: colors.dangerFill, borderWidth: 1, borderColor: 'rgba(255,114,114,0.35)' },
+        ]}
+      >
+        {inner}
+      </View>
     </PressScale>
   );
 }
@@ -197,7 +184,7 @@ export function ProgressBar({ value, delay = 450 }: { value: number; delay?: num
   return (
     <View style={styles.progressTrack}>
       <Animated.View style={{ height: '100%', width: v.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }) }}>
-        <LinearGradient colors={frostGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={styles.progressFill} />
+        <View style={styles.progressFill} />
       </Animated.View>
     </View>
   );
@@ -245,29 +232,29 @@ export function SectionHead({ label, action, onAction }: { label: string; action
 }
 
 export const styles = StyleSheet.create({
-  // Transparent on purpose: scroll views sit on the Backdrop, and a fill colour here would hide the glow.
+  // Transparent on purpose: scroll views sit on the Backdrop.
   fill: { flex: 1 },
   headerFade: { position: 'absolute', top: 0, left: 0, right: 0 },
   backdrop: { flex: 1, backgroundColor: colors.bg },
   screenContent: { paddingHorizontal: 22, paddingTop: space.lg, paddingBottom: space.xxl * 2, gap: space.lg },
   card: { backgroundColor: colors.card, borderRadius: radius.md, padding: 18, gap: space.md, borderWidth: 1, borderColor: colors.border },
   frost: { borderRadius: radius.lg, padding: 22, gap: space.lg, overflow: 'hidden' },
-  h1: { fontFamily: display, color: colors.text, fontSize: 42, lineHeight: 44, fontWeight: '600', letterSpacing: -0.2 },
+  h1: { fontFamily: display, color: colors.text, fontSize: 44, lineHeight: 46, fontWeight: '700', letterSpacing: -0.2, textTransform: 'uppercase' },
   h2: { fontFamily: font, color: colors.text, fontSize: 17, fontWeight: '700', letterSpacing: -0.2 },
   body: { fontFamily: font, color: colors.text, fontSize: 15, lineHeight: 22 },
   muted: { fontFamily: font, color: colors.muted, fontSize: 14, lineHeight: 20 },
-  eyebrow: { fontFamily: font, color: colors.muted, fontSize: 11.5, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase' },
-  num: { fontFamily: display, color: colors.text, fontSize: 34, lineHeight: 36, fontWeight: '600' },
+  eyebrow: { fontFamily: font, color: colors.brandText, fontSize: 12, fontWeight: '800', letterSpacing: 1.2, textTransform: 'uppercase' },
+  num: { fontFamily: display, color: colors.text, fontSize: 36, lineHeight: 38, fontWeight: '700' },
   button: { borderRadius: 14, paddingVertical: 14, paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center' },
   buttonRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  glassButton: { backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border },
-  buttonText: { fontFamily: font, fontSize: 15, fontWeight: '700' },
-  progressTrack: { height: 5, borderRadius: 3, backgroundColor: 'rgba(228,228,230,0.10)', overflow: 'hidden' },
-  progressFill: { flex: 1, borderRadius: 3 },
+  glassButton: { backgroundColor: colors.surfaceRaised, borderWidth: 1, borderColor: colors.border },
+  buttonText: { fontFamily: font, fontSize: 16, fontWeight: '800' },
+  progressTrack: { height: 6, borderRadius: 3, backgroundColor: colors.surfaceHigh, overflow: 'hidden' },
+  progressFill: { flex: 1, borderRadius: 3, backgroundColor: colors.brand },
   chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: radius.pill, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border },
   chipActive: { backgroundColor: colors.frost, borderColor: colors.frost },
   chipText: { fontFamily: font, color: colors.text, fontSize: 13, fontWeight: '600' },
-  chipTextActive: { color: colors.onFrost, fontWeight: '700' },
+  chipTextActive: { color: colors.onBrand, fontWeight: '800' },
   pill: {
     alignSelf: 'flex-start',
     flexDirection: 'row',
@@ -283,8 +270,8 @@ export const styles = StyleSheet.create({
   dot: { width: 7, height: 7, borderRadius: 4 },
   pillText: { fontFamily: font, color: colors.muted, fontSize: 13, fontWeight: '600' },
   stat: { flex: 1, backgroundColor: colors.card, borderRadius: radius.md, paddingVertical: 14, paddingHorizontal: 14, borderWidth: 1, borderColor: colors.border, gap: 2 },
-  statValue: { fontFamily: display, color: colors.text, fontSize: 34, lineHeight: 36, fontWeight: '600' },
+  statValue: { fontFamily: display, color: colors.text, fontSize: 36, lineHeight: 38, fontWeight: '700' },
   statLabel: { fontFamily: font, color: colors.muted, fontSize: 12, fontWeight: '600' },
   sectionHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  sectionAction: { fontFamily: font, color: colors.text, fontSize: 13, fontWeight: '700' },
+  sectionAction: { fontFamily: font, color: colors.brandText, fontSize: 13, fontWeight: '800' },
 });

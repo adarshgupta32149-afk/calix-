@@ -1,5 +1,4 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { ActivityIndicator, Platform, StyleSheet, Text, View } from 'react-native';
 
 import { PressScale } from '@/components/motion';
@@ -7,15 +6,7 @@ import type { LocalWeather } from '@/components/useLocalWeather';
 import { useT } from '@/i18n';
 import type { Key } from '@/i18n/en';
 import { describeWeather, localTimeAt, tipKey, to12h } from '@/lib/weather';
-import { colors, display, font, panelGradient, radius } from '@/theme';
-
-// Background tint by sky: warm for sun, cool for rain, deep for night.
-function skyGradient(code: number, isDay: boolean): readonly [string, string, string] {
-  if (!isDay) return ['#1A2347', '#111936', '#0B1124'];
-  if (code === 0 || code <= 2) return ['#3A3354', '#22264A', '#121A34'];
-  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || code >= 95) return ['#1C3150', '#142540', '#0D1830'];
-  return panelGradient;
-}
+import { colors, display, font, radius } from '@/theme';
 
 function Chip({ icon, text }: { icon: React.ComponentProps<typeof Ionicons>['name']; text: string }) {
   return (
@@ -33,7 +24,7 @@ export function WeatherCard({ data, now }: { data: LocalWeather; now: Date }) {
   if (status === 'idle' || status === 'denied' || status === 'unavailable') {
     const denied = status === 'denied';
     return (
-      <LinearGradient colors={panelGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.card}>
+      <View style={s.card}>
         <View style={s.askRow}>
           <View style={s.askIcon}>
             <Ionicons name={denied ? 'location-outline' : 'partly-sunny'} size={22} color={colors.onFrost} />
@@ -57,16 +48,16 @@ export function WeatherCard({ data, now }: { data: LocalWeather; now: Date }) {
             <Text style={s.askBtnText}>{status === 'unavailable' ? t('common.tryAgain') : t('weather.useLocation')}</Text>
           </PressScale>
         )}
-      </LinearGradient>
+      </View>
     );
   }
 
   if (status === 'locating' && !weather) {
     return (
-      <LinearGradient colors={panelGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[s.card, s.loading]}>
+      <View style={[s.card, s.loading]}>
         <ActivityIndicator color={colors.glow} />
         <Text style={s.askText}>{t('weather.finding')}</Text>
-      </LinearGradient>
+      </View>
     );
   }
 
@@ -77,7 +68,7 @@ export function WeatherCard({ data, now }: { data: LocalWeather; now: Date }) {
   const afterSunset = weather?.sunset ? time.endsWith('pm') && !weather.isDay : false;
 
   return (
-    <LinearGradient colors={weather ? skyGradient(weather.code, weather.isDay) : panelGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={s.card}>
+    <View style={s.card}>
       <View style={s.top}>
         <View style={s.placeRow}>
           <Ionicons name="location" size={14} color={colors.ember} />
@@ -94,7 +85,7 @@ export function WeatherCard({ data, now }: { data: LocalWeather; now: Date }) {
             <Text style={s.temp}>{Math.round(weather.tempC)}°</Text>
             <View style={{ flex: 1, gap: 2 }}>
               <View style={s.condRow}>
-                <Ionicons name={d.icon} size={22} color={d.icon === 'sunny' || d.icon === 'partly-sunny' ? colors.gold : colors.glow} />
+                <Ionicons name={d.icon} size={22} color={d.icon === 'sunny' || d.icon === 'partly-sunny' ? colors.gold : colors.text} />
                 <Text style={s.cond}>{t(`weather.${d.key}` as Key)}</Text>
               </View>
               <Text style={s.feels}>{t('weather.feelsLike', { temp: Math.round(weather.feelsC) })}</Text>
@@ -114,12 +105,12 @@ export function WeatherCard({ data, now }: { data: LocalWeather; now: Date }) {
       ) : (
         <Text style={s.askText}>{t('weather.unavailable')}</Text>
       )}
-    </LinearGradient>
+    </View>
   );
 }
 
 const s = StyleSheet.create({
-  card: { borderRadius: radius.lg, padding: 16, gap: 12, borderWidth: 1, borderColor: 'rgba(158,194,255,0.18)' },
+  card: { borderRadius: radius.lg, padding: 16, gap: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   loading: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 22 },
   askRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   askIcon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.gold },
@@ -133,13 +124,13 @@ const s = StyleSheet.create({
   place: { fontFamily: font, color: colors.text, fontSize: 14, fontWeight: '800', flexShrink: 1 },
   time: { fontFamily: font, color: colors.muted, fontSize: 13, fontWeight: '800', fontVariant: ['tabular-nums'] },
   main: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  temp: { fontFamily: display, color: colors.text, fontSize: 64, lineHeight: 66, fontWeight: '600' },
+  temp: { fontFamily: display, color: colors.text, fontSize: 64, lineHeight: 66, fontWeight: '700' },
   condRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   cond: { fontFamily: font, color: colors.text, fontSize: 17, fontWeight: '800' },
   feels: { fontFamily: font, color: colors.muted, fontSize: 13, fontWeight: '600' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 5, paddingHorizontal: 10, borderRadius: radius.pill, backgroundColor: 'rgba(228,228,230,0.08)' },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 5, paddingHorizontal: 10, borderRadius: radius.pill, backgroundColor: 'rgba(244,246,251,0.08)' },
   chipText: { fontFamily: font, color: colors.text, fontSize: 12, fontWeight: '700' },
-  tip: { flexDirection: 'row', alignItems: 'flex-start', gap: 6, paddingTop: 10, borderTopWidth: 1, borderTopColor: 'rgba(228,228,230,0.1)' },
+  tip: { flexDirection: 'row', alignItems: 'flex-start', gap: 6, paddingTop: 10, borderTopWidth: 1, borderTopColor: 'rgba(244,246,251,0.1)' },
   tipText: { flex: 1, fontFamily: font, color: colors.text, fontSize: 13, lineHeight: 18, fontWeight: '700' },
 });

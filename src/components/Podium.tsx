@@ -1,11 +1,10 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useState } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
 
 import { useT } from '@/i18n';
 import { boardValue } from '@/i18n/format';
 import type { Board, BoardRow } from '@/lib/boards';
-import { colors, display, font, frostGradient } from '@/theme';
+import { colors, display, font } from '@/theme';
 
 // Visual order on the podium is 2nd, 1st, 3rd.
 const SLOTS = [
@@ -46,22 +45,16 @@ export function Podium({ rows, board }: { rows: BoardRow[]; board: Board }) {
               },
             ]}
           >
-            <View style={[s.avatar, first && s.avatarFirst]}>
-              <Text style={[s.initial, first && { color: colors.onFrost }]}>{row ? row.display_name[0]?.toUpperCase() : '?'}</Text>
+            <View style={[s.avatar, { borderColor: MEDAL[slot.place - 1].fill }, first && s.avatarFirst]}>
+              <Text style={s.initial}>{row ? row.display_name[0]?.toUpperCase() : '?'}</Text>
             </View>
             <Text style={s.name} numberOfLines={1}>
               {row ? row.display_name : t('ranking.open')}
             </Text>
             <Text style={s.value}>{row ? boardValue(t, board, row.value) : '—'}</Text>
-            {first ? (
-              <LinearGradient colors={frostGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[s.block, { height: slot.height }]}>
-                <Text style={[s.place, { color: colors.onFrost }]}>1</Text>
-              </LinearGradient>
-            ) : (
-              <View style={[s.block, s.glass, { height: slot.height }]}>
-                <Text style={s.place}>{slot.place}</Text>
-              </View>
-            )}
+            <View style={[s.block, { height: slot.height, backgroundColor: MEDAL[slot.place - 1].fill }]}>
+              <Text style={[s.place, { color: MEDAL[slot.place - 1].ink }]}>{slot.place}</Text>
+            </View>
           </Animated.View>
         );
       })}
@@ -69,15 +62,21 @@ export function Podium({ rows, board }: { rows: BoardRow[]; board: Board }) {
   );
 }
 
+/** Gold, silver and bronze blocks: rank is the one place these metals appear. */
+const MEDAL = [
+  { fill: colors.gold, ink: colors.onGold },
+  { fill: '#C9D3E6', ink: '#0B1324' },
+  { fill: '#D98A4E', ink: '#1E0D02' },
+] as const;
+
 const s = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-end', gap: 10 },
   col: { flex: 1, alignItems: 'center', gap: 4 },
-  avatar: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.cardRaised, borderWidth: 1, borderColor: colors.border, marginBottom: 4 },
-  avatarFirst: { width: 54, height: 54, borderRadius: 27, backgroundColor: colors.frost, borderColor: colors.frost },
+  avatar: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceHigh, borderWidth: 2, borderColor: colors.border, marginBottom: 4 },
+  avatarFirst: { width: 56, height: 56, borderRadius: 28, borderWidth: 3 },
   initial: { fontFamily: display, color: colors.text, fontSize: 22, fontWeight: '700' },
   name: { fontFamily: font, color: colors.text, fontSize: 13, fontWeight: '700', maxWidth: '100%' },
   value: { fontFamily: font, color: colors.muted, fontSize: 12, fontWeight: '600', marginBottom: 6 },
-  block: { width: '100%', borderTopLeftRadius: 16, borderTopRightRadius: 16, alignItems: 'center', paddingTop: 10 },
-  glass: { backgroundColor: colors.card, borderWidth: 1, borderBottomWidth: 0, borderColor: colors.border },
-  place: { fontFamily: display, color: colors.gold, fontSize: 30, fontWeight: '700' },
+  block: { width: '100%', borderTopLeftRadius: 16, borderTopRightRadius: 16, alignItems: 'center', paddingTop: 8 },
+  place: { fontFamily: display, fontSize: 44, lineHeight: 48, fontWeight: '700' },
 });

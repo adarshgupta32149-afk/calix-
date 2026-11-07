@@ -52,12 +52,15 @@ export interface Short extends Engagement {
 
 export type SpaceId = 'progress' | 'form' | 'questions' | 'wins' | 'memes';
 
+/** Every space shares the brand orange: a space is told apart by its name, not a colour. */
+const SPACE_COLOR = '#FF7A3D';
+
 export const SPACES: { id: SpaceId; label: string; color: string; blurb: string }[] = [
-  { id: 'progress', label: 'Progress', color: '#9EC2FF', blurb: 'Before and afters, week-by-week logs.' },
-  { id: 'form', label: 'Form check', color: '#F2A7C3', blurb: 'Post a rep, get honest feedback.' },
-  { id: 'questions', label: 'Questions', color: '#E3C77A', blurb: 'No question is too basic.' },
-  { id: 'wins', label: 'Wins', color: '#FF9A62', blurb: 'First pull-up? Tell everyone.' },
-  { id: 'memes', label: 'Memes', color: '#B9A4FF', blurb: 'Gym humour, keep it kind.' },
+  { id: 'progress', label: 'Progress', color: SPACE_COLOR, blurb: 'Before and afters, week-by-week logs.' },
+  { id: 'form', label: 'Form check', color: SPACE_COLOR, blurb: 'Post a rep, get honest feedback.' },
+  { id: 'questions', label: 'Questions', color: SPACE_COLOR, blurb: 'No question is too basic.' },
+  { id: 'wins', label: 'Wins', color: SPACE_COLOR, blurb: 'First pull-up? Tell everyone.' },
+  { id: 'memes', label: 'Memes', color: SPACE_COLOR, blurb: 'Gym humour, keep it kind.' },
 ];
 
 export interface FeedPost extends Engagement {
