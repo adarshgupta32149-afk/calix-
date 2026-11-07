@@ -16,7 +16,7 @@ import { SKILLS } from '@/lib/skills';
 import { useT } from '@/i18n';
 import type { Key } from '@/i18n/en';
 import { useAppState } from '@/state/AppStateProvider';
-import { colors, display, font, panelGradient, radius } from '@/theme';
+import { alpha, colors, display, font, panelGradient, radius } from '@/theme';
 
 type Filter = LearnCategory | 'all';
 
@@ -198,7 +198,7 @@ const s = StyleSheet.create({
   pickedIcon: { width: 38, height: 38, borderRadius: 13, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.glow },
   pickedKicker: { fontFamily: font, color: colors.learn, fontSize: 11, fontWeight: '800', letterSpacing: 0.6, textTransform: 'uppercase' },
   pickedTitle: { fontFamily: display, color: colors.text, fontSize: 24, lineHeight: 26, fontWeight: '700' },
-  pickedRow: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 8, borderRadius: 16, backgroundColor: 'rgba(7,11,22,0.35)' },
+  pickedRow: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 8, borderRadius: 16, backgroundColor: alpha(colors.bg, 0.35) },
   pickedThumb: { width: 76, height: 52, borderRadius: 10 },
   pickedPlay: { position: 'absolute', left: 38, top: 25, width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.glow },
   pickedType: { fontFamily: font, color: colors.glow, fontSize: 11, fontWeight: '800' },

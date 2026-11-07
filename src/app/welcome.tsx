@@ -17,7 +17,7 @@ import { HANDSTAND_OPTIONS, placementSteps, PULL_UP_OPTIONS, type HandstandLevel
 import { SKILLS } from '@/lib/skills';
 import { TRIAL_DAYS } from '@/lib/trial';
 import { useAppState } from '@/state/AppStateProvider';
-import { colors, display, font, radius } from '@/theme';
+import { alpha, colors, display, font, radius } from '@/theme';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -238,7 +238,7 @@ const s = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 18 },
   back: { width: 36, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.card },
   progress: { flexDirection: 'row', gap: 6 },
-  seg: { width: 34, height: 4, borderRadius: 2, backgroundColor: 'rgba(244,246,251,0.15)' },
+  seg: { width: 34, height: 4, borderRadius: 2, backgroundColor: alpha(colors.text, 0.15) },
   segOn: { backgroundColor: colors.frost },
   content: { flexGrow: 1, paddingHorizontal: 24 },
   brand: { fontFamily: display, color: colors.muted, fontSize: 20, fontWeight: '700', letterSpacing: 6 },

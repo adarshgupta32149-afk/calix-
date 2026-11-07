@@ -6,13 +6,13 @@ import type { Poster, PosterTone } from '@/lib/posters';
 import { useT } from '@/i18n';
 import type { Key } from '@/i18n/en';
 import type { Period } from '@/lib/time';
-import { colors, display, font, radius } from '@/theme';
+import { alpha, colors, display, font, radius } from '@/theme';
 
 const TONES: Record<PosterTone, { bg: readonly [string, string, ...string[]]; ink: string; soft: string; light: boolean }> = {
   // Four looks, all from the colour system: warm paper, navy, gold (rank) and the brand orange.
   frost: { bg: ['#F7F3ED', '#ECE5DA'], ink: colors.onLight, soft: '#5B4A3C', light: true },
-  navy: { bg: ['#1C2950', '#0E1730'], ink: colors.text, soft: colors.muted, light: false },
-  ink: { bg: ['#22325E', '#121C3A'], ink: colors.text, soft: colors.muted, light: false },
+  navy: { bg: [colors.panelHi, colors.surface], ink: colors.text, soft: colors.muted, light: false },
+  ink: { bg: [colors.panelMid, colors.surface], ink: colors.text, soft: colors.muted, light: false },
   gold: { bg: ['#FFD65C', '#FFBA24'], ink: colors.onGold, soft: '#5A4100', light: true },
   ember: { bg: [colors.brandHi, colors.brandLo], ink: colors.onBrand, soft: colors.onBrandMuted, light: true },
 };
@@ -86,7 +86,7 @@ export function PosterCarousel({ posters, period }: { posters: Poster[]; period:
               key={p.id}
               style={[
                 s.dot,
-                { backgroundColor: lightDots ? 'rgba(11,19,36,0.28)' : 'rgba(244,246,251,0.4)' },
+                { backgroundColor: lightDots ? alpha(colors.navy, 0.28) : alpha(colors.text, 0.4) },
                 i === index && { width: 18, backgroundColor: lightDots ? colors.onFrost : colors.text },
               ]}
             />
@@ -106,7 +106,7 @@ function TextPoster({ poster, period }: { poster: Poster; period: Period }) {
         {poster.mark}
       </Text>
       <View style={s.topRow}>
-        <View style={[s.badge, { backgroundColor: t.light ? 'rgba(11,19,36,0.10)' : 'rgba(7,11,22,0.45)' }]}>
+        <View style={[s.badge, { backgroundColor: t.light ? alpha(colors.navy, 0.10) : alpha(colors.bg, 0.45) }]}>
           <Text style={[s.badgeText, { color: t.ink }]}>{tr(`period.${period}.label` as Key).toUpperCase()}</Text>
         </View>
         {poster.sample && <Text style={[s.sample, { color: t.soft }]}>{tr('poster.sample')}</Text>}

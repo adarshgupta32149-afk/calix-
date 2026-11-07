@@ -14,7 +14,7 @@ import { useT } from '@/i18n';
 import { useAgo } from '@/i18n/useAgo';
 import { ME, personById, shortCount } from '@/lib/social';
 import { useSocial } from '@/state/SocialProvider';
-import { colors, font } from '@/theme';
+import { alpha, colors, font } from '@/theme';
 
 export default function PostScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -124,7 +124,7 @@ const s = StyleSheet.create({
   commentText: { fontFamily: font, color: colors.text, fontSize: 14, lineHeight: 20, fontWeight: '500', marginTop: 2 },
   like: { alignItems: 'center', gap: 2, paddingTop: 2, minWidth: 24 },
   likeCount: { fontFamily: font, color: colors.faint, fontSize: 11.5, fontWeight: '700' },
-  inputRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: 'rgba(7,11,22,0.96)' },
+  inputRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: alpha(colors.bg, 0.96) },
   input: { outlineWidth: 0, flex: 1, minWidth: 0, fontFamily: font, color: colors.text, fontSize: 15, fontWeight: '600', paddingVertical: 10, paddingHorizontal: 14, borderRadius: 20, backgroundColor: colors.card },
   sendBtn: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.frost },
 });

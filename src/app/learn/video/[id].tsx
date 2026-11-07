@@ -11,7 +11,7 @@ import { useT } from '@/i18n';
 import * as haptics from '@/lib/haptics';
 import { ARTICLES, compactCount, relatedTo, VIDEOS, watchUrl } from '@/lib/learn';
 import { SKILLS } from '@/lib/skills';
-import { colors, display, font, radius } from '@/theme';
+import { alpha, colors, display, font, radius } from '@/theme';
 
 export default function VideoScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -45,7 +45,7 @@ export default function VideoScreen() {
         <PressScale onPress={watch} scaleTo={0.98} accessibilityLabel={t('learn.playsOnYouTube')}>
           <View style={[s.player, video.short && s.playerShort]}>
             <Image source={videoThumb(video.id)} style={StyleSheet.absoluteFill} resizeMode="cover" />
-            <LinearGradient colors={['rgba(7,11,22,0.1)', 'rgba(7,11,22,0.55)']} style={StyleSheet.absoluteFill} />
+            <LinearGradient colors={[alpha(colors.bg, 0.1), alpha(colors.bg, 0.55)]} style={StyleSheet.absoluteFill} />
             <View style={s.playCenter}>
               <View style={s.playRing}>
                 <View style={s.play}>
@@ -144,9 +144,9 @@ const s = StyleSheet.create({
   playRing: { width: 92, height: 92, borderRadius: 46, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(236,236,236,0.18)' },
   play: { width: 70, height: 70, borderRadius: 35, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.frostHi },
   playerBottom: { position: 'absolute', left: 12, right: 12, bottom: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  yt: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: 'rgba(7,11,22,0.72)', paddingVertical: 4, paddingHorizontal: 9, borderRadius: 9 },
+  yt: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: alpha(colors.bg, 0.72), paddingVertical: 4, paddingHorizontal: 9, borderRadius: 9 },
   ytText: { fontFamily: font, color: colors.text, fontSize: 11, fontWeight: '800' },
-  duration: { backgroundColor: 'rgba(7,11,22,0.72)', paddingVertical: 4, paddingHorizontal: 8, borderRadius: 8 },
+  duration: { backgroundColor: alpha(colors.bg, 0.72), paddingVertical: 4, paddingHorizontal: 8, borderRadius: 8 },
   durationText: { fontFamily: font, color: colors.text, fontSize: 12, fontWeight: '800', fontVariant: ['tabular-nums'] },
 
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },

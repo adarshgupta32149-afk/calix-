@@ -16,7 +16,7 @@ import { newId } from '@/lib/state';
 import { pad2 } from '@/lib/time';
 import type { ExerciseCategory, ExerciseEntry, SetEntry } from '@/lib/types';
 import { useAppState } from '@/state/AppStateProvider';
-import { colors, display, font, radius } from '@/theme';
+import { alpha, colors, display, font, radius } from '@/theme';
 
 /** Default rest between sets, in seconds. */
 const REST_SEC = 90;
@@ -365,7 +365,7 @@ const s = StyleSheet.create({
     gap: 12,
     paddingHorizontal: 18,
     paddingBottom: 12,
-    backgroundColor: 'rgba(7,11,22,0.92)',
+    backgroundColor: alpha(colors.bg, 0.92),
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
@@ -418,7 +418,7 @@ const s = StyleSheet.create({
     textAlign: 'center',
     fontVariant: ['tabular-nums'],
   },
-  inputDone: { backgroundColor: 'rgba(11,19,36,0.08)', color: colors.onFrost },
+  inputDone: { backgroundColor: alpha(colors.navy, 0.08), color: colors.onFrost },
   check: { width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.cardRaised },
   checkDone: { backgroundColor: colors.onFrost },
   addSet: {
@@ -462,6 +462,6 @@ const s = StyleSheet.create({
   restFill: { position: 'absolute', left: 0, top: 0, bottom: 0, backgroundColor: colors.frostHi },
   restLabel: { fontFamily: font, color: colors.onFrostMuted, fontSize: 11, fontWeight: '800', letterSpacing: 0.6, textTransform: 'uppercase' },
   restTime: { fontFamily: display, color: colors.onFrost, fontSize: 26, lineHeight: 28, fontWeight: '700', fontVariant: ['tabular-nums'] },
-  restBtn: { height: 38, paddingHorizontal: 12, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(11,19,36,0.1)' },
+  restBtn: { height: 38, paddingHorizontal: 12, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: alpha(colors.navy, 0.1) },
   restBtnText: { fontFamily: font, color: colors.onFrost, fontSize: 13, fontWeight: '800' },
 });

@@ -13,7 +13,7 @@ import { useT } from '@/i18n';
 import type { Key } from '@/i18n/en';
 import { boardValue } from '@/i18n/format';
 import { useAppState } from '@/state/AppStateProvider';
-import { colors, display, font } from '@/theme';
+import { alpha, colors, display, font } from '@/theme';
 
 export default function RankingScreen() {
   const { state } = useAppState();
@@ -117,7 +117,7 @@ const s = StyleSheet.create({
   mineInitial: { fontFamily: display, color: colors.text, fontSize: 22, fontWeight: '700' },
   mineName: { fontFamily: font, color: colors.onFrost, fontSize: 16, fontWeight: '800' },
   mineSub: { fontFamily: font, color: colors.onFrostMuted, fontSize: 13, fontWeight: '600' },
-  unranked: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, backgroundColor: 'rgba(11,19,36,0.08)' },
+  unranked: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, backgroundColor: alpha(colors.navy, 0.08) },
   unrankedText: { fontFamily: font, color: colors.onFrostMuted, fontSize: 11, fontWeight: '800' },
   link: { fontFamily: font, color: colors.text, fontSize: 14, fontWeight: '700' },
 });

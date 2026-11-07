@@ -12,7 +12,7 @@ import { useT } from '@/i18n';
 import * as haptics from '@/lib/haptics';
 import { personById, type Message, type SocialState } from '@/lib/social';
 import { useSocial } from '@/state/SocialProvider';
-import { colors, display, font, radius } from '@/theme';
+import { alpha, colors, display, font, radius } from '@/theme';
 
 function SharedCard({ shared, social, fromMe }: { shared: NonNullable<Message['shared']>; social: SocialState; fromMe: boolean }) {
   const { t } = useT();
@@ -150,7 +150,7 @@ export default function ChatScreen() {
 }
 
 const s = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingBottom: 10, borderBottomWidth: 1, borderBottomColor: colors.border, backgroundColor: 'rgba(7,11,22,0.92)' },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingBottom: 10, borderBottomWidth: 1, borderBottomColor: colors.border, backgroundColor: alpha(colors.bg, 0.92) },
   back: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
   title: { fontFamily: font, color: colors.text, fontSize: 16, fontWeight: '800' },
   sub: { fontFamily: font, color: colors.faint, fontSize: 12, fontWeight: '600' },
@@ -175,7 +175,7 @@ const s = StyleSheet.create({
   sharedText: { fontFamily: font, color: colors.muted, fontSize: 12, lineHeight: 16, fontWeight: '600' },
   gone: { fontFamily: font, color: colors.faint, fontSize: 13, fontStyle: 'italic' },
   seen: { alignSelf: 'flex-end', fontFamily: font, color: colors.faint, fontSize: 11, fontWeight: '600', marginTop: 4 },
-  inputRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: 'rgba(7,11,22,0.96)' },
+  inputRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: alpha(colors.bg, 0.96) },
   inputWrap: { flex: 1, borderRadius: 22, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.border },
   input: { outlineWidth: 0, fontFamily: font, color: colors.text, fontSize: 15, fontWeight: '600', paddingVertical: 11, paddingHorizontal: 16 },
   sendBtn: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.frost },

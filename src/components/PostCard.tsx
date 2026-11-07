@@ -12,7 +12,7 @@ import { useT } from '@/i18n';
 import type { Key } from '@/i18n/en';
 import { useAgo } from '@/i18n/useAgo';
 import { personById, SPACES, type FeedPost, type SocialState } from '@/lib/social';
-import { colors, display, font, radius } from '@/theme';
+import { alpha, colors, display, font, radius } from '@/theme';
 
 export function SpaceTag({ space }: { space: FeedPost['space'] }) {
   const { t } = useT();
@@ -163,7 +163,7 @@ const s = StyleSheet.create({
   space: { paddingVertical: 2, paddingHorizontal: 7, borderRadius: 6, marginTop: 2 },
   spaceText: { fontFamily: font, fontSize: 11.5, fontWeight: '800' },
   media: { width: '100%', backgroundColor: colors.navyPanel },
-  textCard: { marginHorizontal: 12, padding: 18, borderRadius: radius.md, backgroundColor: 'rgba(244,246,251,0.05)', borderWidth: 1, borderColor: colors.border, minHeight: 110, justifyContent: 'center' },
+  textCard: { marginHorizontal: 12, padding: 18, borderRadius: radius.md, backgroundColor: alpha(colors.text, 0.05), borderWidth: 1, borderColor: colors.border, minHeight: 110, justifyContent: 'center' },
   textBody: { fontFamily: display, color: colors.text, fontSize: 25, lineHeight: 29, fontWeight: '600' },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, paddingTop: 8 },
   action: { padding: 6 },

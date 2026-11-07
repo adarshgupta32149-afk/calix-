@@ -6,7 +6,7 @@ import type { LocalWeather } from '@/components/useLocalWeather';
 import { useT } from '@/i18n';
 import type { Key } from '@/i18n/en';
 import { describeWeather, localTimeAt, tipKey, to12h } from '@/lib/weather';
-import { colors, display, font, radius } from '@/theme';
+import { alpha, colors, display, font, radius } from '@/theme';
 
 function Chip({ icon, text }: { icon: React.ComponentProps<typeof Ionicons>['name']; text: string }) {
   return (
@@ -129,8 +129,8 @@ const s = StyleSheet.create({
   cond: { fontFamily: font, color: colors.text, fontSize: 17, fontWeight: '800' },
   feels: { fontFamily: font, color: colors.muted, fontSize: 13, fontWeight: '600' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 5, paddingHorizontal: 10, borderRadius: radius.pill, backgroundColor: 'rgba(244,246,251,0.08)' },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 5, paddingHorizontal: 10, borderRadius: radius.pill, backgroundColor: alpha(colors.text, 0.08) },
   chipText: { fontFamily: font, color: colors.text, fontSize: 12, fontWeight: '700' },
-  tip: { flexDirection: 'row', alignItems: 'flex-start', gap: 6, paddingTop: 10, borderTopWidth: 1, borderTopColor: 'rgba(244,246,251,0.1)' },
+  tip: { flexDirection: 'row', alignItems: 'flex-start', gap: 6, paddingTop: 10, borderTopWidth: 1, borderTopColor: alpha(colors.text, 0.1) },
   tipText: { flex: 1, fontFamily: font, color: colors.text, fontSize: 13, lineHeight: 18, fontWeight: '700' },
 });

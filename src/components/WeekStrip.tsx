@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import type { Workout } from '@/lib/types';
-import { colors, font } from '@/theme';
+import { alpha, colors, font } from '@/theme';
 
 /** Monday-to-Sunday dots for the current week: filled on days you trained, ringed for today. */
 export function WeekStrip({ workouts, now, tone = 'glass' }: { workouts: Workout[]; now: Date; tone?: 'glass' | 'tint' }) {
@@ -36,7 +36,7 @@ const s = StyleSheet.create({
   row: { flexDirection: 'row', justifyContent: 'space-between' },
   col: { alignItems: 'center', gap: 6, flex: 1 },
   letter: { fontFamily: font, color: colors.faint, fontSize: 11, fontWeight: '700' },
-  dot: { width: 22, height: 22, borderRadius: 11, backgroundColor: 'rgba(244,246,251,0.07)', borderWidth: 1, borderColor: colors.border },
+  dot: { width: 22, height: 22, borderRadius: 11, backgroundColor: alpha(colors.text, 0.07), borderWidth: 1, borderColor: colors.border },
   done: { backgroundColor: colors.frost, borderColor: colors.frost },
   dotTint: { backgroundColor: colors.surfaceHigh, borderColor: colors.border },
   doneTint: { backgroundColor: colors.glow, borderColor: colors.glow },

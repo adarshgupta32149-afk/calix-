@@ -10,7 +10,7 @@ import * as haptics from '@/lib/haptics';
 import type { Key } from '@/i18n/en';
 import { useT } from '@/i18n';
 import { useAppState } from '@/state/AppStateProvider';
-import { colors, display, font, frostGradient, radius } from '@/theme';
+import { alpha, colors, display, font, frostGradient, radius } from '@/theme';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -176,9 +176,9 @@ function MenuPanel({ progress, onNavigate }: { progress: Animated.Value; onNavig
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#03060D' },
+  root: { flex: 1, backgroundColor: colors.deep },
   app: { flex: 1, overflow: 'hidden', backgroundColor: colors.bg },
-  scrim: { backgroundColor: 'rgba(2,4,10,0.55)' },
+  scrim: { backgroundColor: alpha(colors.deep, 0.55) },
   panel: { position: 'absolute', top: 0, bottom: 0, left: 0, backgroundColor: colors.drawer, borderRightWidth: 1, borderRightColor: colors.border },
   panelInner: { flex: 1, paddingHorizontal: 16, gap: 18 },
   brandRow: { paddingHorizontal: 8, gap: 2, marginBottom: 6 },

@@ -3,10 +3,10 @@ import { Platform } from 'react-native';
 import { colors } from './palette';
 
 /** All colour values and the rules for using them live in ./palette. */
-export { ACTIVE_BRAND, BRANDS, alpha, colors } from './palette';
+export { ACTIVE_TEMPLATE, TEMPLATES, alpha, colors } from './palette';
 
 /** A featured panel: navy, lit from the top left. */
-export const panelGradient = ['#1C2950', '#141E3C', '#0E1730'] as const;
+export const panelGradient = [colors.panelHi, colors.panelMid, colors.surface] as const;
 
 /** The brand fill. Solid on purpose: buttons and active states are never a gradient. */
 export const frostGradient = [colors.brand, colors.brand] as const;

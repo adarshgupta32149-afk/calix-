@@ -1,7 +1,7 @@
-// Checks every text/background pair the colour rules allow, for every brand in src/palette.ts,
+// Checks every text/background pair the colour rules allow, for every template in src/palette.ts,
 // using WCAG 2 contrast. Run: node scripts/contrast.mjs   (exits 1 if any pair fails)
 // Needs Node 22.18+ (it imports the TypeScript palette directly).
-import { BRANDS, ACTIVE_BRAND, makeColors } from '../src/palette.ts';
+import { TEMPLATES, ACTIVE_TEMPLATE, makeColors } from '../src/palette.ts';
 
 const lin = (c) => ((c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 const lum = (h) => { const n = parseInt(h.slice(1), 16); return 0.2126 * lin(n >> 16) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255); };
@@ -26,10 +26,13 @@ const rules = [
   ['onGold', ['gold'], 4.5, 'label on gold'],
   ['onLearn', ['learn'], 4.5, 'label on teal'],
   ['onLight', ['light'], 7, 'text on a light poster'],
+  ['text', ['panelHi', 'panelMid'], 7, 'text on a featured panel'],
+  ['muted', ['panelHi', 'panelMid'], 4.5, 'secondary text on a featured panel'],
+  ['brandText', ['panelHi', 'panelMid'], 4.5, 'brand words on a featured panel'],
 ];
 
 let fails = 0;
-for (const name of Object.keys(BRANDS)) {
+for (const name of Object.keys(TEMPLATES)) {
   const c = makeColors(name);
   let brandFails = 0;
   const lines = [];
@@ -41,8 +44,8 @@ for (const name of Object.keys(BRANDS)) {
     }
   }
   fails += brandFails;
-  console.log(`${name === ACTIVE_BRAND ? '*' : ' '} ${BRANDS[name].label.padEnd(13)} ${brandFails ? `${brandFails} pair(s) fail` : 'all pairs pass'}`);
+  console.log(`${name === ACTIVE_TEMPLATE ? '*' : ' '} ${TEMPLATES[name].label.padEnd(13)} ${brandFails ? `${brandFails} pair(s) fail` : 'all pairs pass'}`);
   lines.forEach((l) => console.log(l));
 }
-console.log(fails ? `\n${fails} pair(s) fail` : '\nall pairs pass for every brand (* = in use)');
+console.log(fails ? `\n${fails} pair(s) fail` : '\nall pairs pass for every template (* = in use)');
 process.exit(fails ? 1 : 0);

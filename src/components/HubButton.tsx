@@ -3,9 +3,9 @@ import { Animated, Pressable, StyleSheet, View } from 'react-native';
 
 import { useT } from '@/i18n';
 import * as haptics from '@/lib/haptics';
-import { colors } from '@/theme';
+import { alpha, colors } from '@/theme';
 
-const TILES = [colors.brand, colors.text, 'rgba(244,246,251,0.4)', colors.brand];
+const TILES = [colors.brand, colors.text, alpha(colors.text, 0.4), colors.brand];
 
 /**
  * The menu trigger: a 2×2 grid of rounded tiles in the app's colours, like an app launcher.

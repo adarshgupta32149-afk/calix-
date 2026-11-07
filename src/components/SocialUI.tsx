@@ -9,7 +9,7 @@ import { useT } from '@/i18n';
 import { useAgo } from '@/i18n/useAgo';
 import { ME, personById, shortCount, type Person } from '@/lib/social';
 import { useSocial } from '@/state/SocialProvider';
-import { colors, display, font, radius } from '@/theme';
+import { alpha, colors, display, font, radius } from '@/theme';
 
 type IconName = ComponentProps<typeof Ionicons>['name'];
 type Target = { kind: 'short' | 'post'; id: string };
@@ -250,7 +250,7 @@ const s = StyleSheet.create({
   avatar: { alignItems: 'center', justifyContent: 'center' },
   avatarText: { fontFamily: display, color: colors.onFrost, fontWeight: '700' },
 
-  scrim: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(2,4,10,0.55)' },
+  scrim: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: alpha(colors.deep, 0.55) },
   sheet: {
     position: 'absolute',
     left: 0,
@@ -265,7 +265,7 @@ const s = StyleSheet.create({
     borderColor: colors.border,
     paddingTop: 8,
   },
-  grabber: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: 'rgba(244,246,251,0.25)', marginBottom: 6 },
+  grabber: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: alpha(colors.text, 0.25), marginBottom: 6 },
   sheetHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 18, paddingVertical: 10 },
   sheetTitle: { fontFamily: display, color: colors.text, fontSize: 22, fontWeight: '700' },
 

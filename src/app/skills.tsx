@@ -13,7 +13,7 @@ import { completedStepIds, skillProgress } from '@/lib/records';
 import { SKILLS, targetLabel } from '@/lib/skills';
 import type { SkillStep } from '@/lib/types';
 import { useAppState } from '@/state/AppStateProvider';
-import { colors, display, font, radius } from '@/theme';
+import { alpha, colors, display, font, radius } from '@/theme';
 
 type StepState = 'done' | 'next' | 'locked';
 
@@ -227,7 +227,7 @@ const s = StyleSheet.create({
   sumName: { fontFamily: display, color: colors.onFrost, fontSize: 38, lineHeight: 40, fontWeight: '700' },
   sumFrac: { fontFamily: display, color: colors.onFrost, fontSize: 46, lineHeight: 46, fontWeight: '700', fontVariant: ['tabular-nums'] },
   sumTotal: { color: colors.onFrostMuted, fontSize: 26 },
-  track: { height: 6, borderRadius: 3, backgroundColor: 'rgba(11,19,36,0.12)', overflow: 'hidden' },
+  track: { height: 6, borderRadius: 3, backgroundColor: alpha(colors.navy, 0.12), overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 3, backgroundColor: colors.onFrost },
   sumNext: { fontFamily: font, color: colors.onFrost, fontSize: 14, fontWeight: '700' },
 

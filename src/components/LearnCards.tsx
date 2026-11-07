@@ -8,7 +8,7 @@ import { PressScale } from '@/components/motion';
 import { useT } from '@/i18n';
 import type { Key } from '@/i18n/en';
 import { categoryOf, compactCount, type Article, type LearnCategory, type Video } from '@/lib/learn';
-import { colors, display, font, radius } from '@/theme';
+import { alpha, colors, display, font, radius } from '@/theme';
 
 /** Small coloured label for a Learn category. */
 export function CategoryTag({ category, onImage }: { category: LearnCategory; onImage?: boolean }) {
@@ -40,7 +40,7 @@ export function FeaturedVideoCard({ video }: { video: Video }) {
     <PressScale onPress={() => openVideo(video)} scaleTo={0.98} accessibilityLabel={`Video: ${video.title}`}>
       <View style={s.featureVideo}>
         <Image source={videoThumb(video.id)} style={StyleSheet.absoluteFill} resizeMode="cover" />
-        <LinearGradient colors={['rgba(7,11,22,0)', 'rgba(7,11,22,0.25)', 'rgba(7,11,22,0.92)']} style={StyleSheet.absoluteFill} />
+        <LinearGradient colors={[alpha(colors.bg, 0), alpha(colors.bg, 0.25), alpha(colors.bg, 0.92)]} style={StyleSheet.absoluteFill} />
         <View style={s.featureTop}>
           <CategoryTag category={video.category} onImage />
           <View style={s.duration}>
@@ -94,7 +94,7 @@ export function ShortCard({ video }: { video: Video }) {
   return (
     <PressScale onPress={() => openVideo(video)} scaleTo={0.96} style={s.short} accessibilityLabel={`Short: ${video.title}`}>
       <Image source={videoThumb(video.id)} style={StyleSheet.absoluteFill} resizeMode="cover" />
-      <LinearGradient colors={['rgba(7,11,22,0)', 'rgba(7,11,22,0.9)']} start={{ x: 0, y: 0.45 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={[alpha(colors.bg, 0), alpha(colors.bg, 0.9)]} start={{ x: 0, y: 0.45 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
       <View style={s.shortBadge}>
         <Ionicons name="flash" size={10} color={colors.onFrost} />
         <Text style={s.shortBadgeText}>{video.length}</Text>
@@ -116,7 +116,7 @@ export function FeaturedArticleCard({ article }: { article: Article }) {
     <PressScale onPress={() => openArticle(article)} scaleTo={0.98} accessibilityLabel={`Article: ${article.title}`}>
       <View style={s.featureArticle}>
         <Image source={articleImage(article.id)} style={StyleSheet.absoluteFill} resizeMode="cover" />
-        <LinearGradient colors={['rgba(7,11,22,0.05)', 'rgba(7,11,22,0.35)', 'rgba(7,11,22,0.95)']} locations={[0, 0.45, 1]} style={StyleSheet.absoluteFill} />
+        <LinearGradient colors={[alpha(colors.bg, 0.05), alpha(colors.bg, 0.35), alpha(colors.bg, 0.95)]} locations={[0, 0.45, 1]} style={StyleSheet.absoluteFill} />
         <View style={s.featureTop}>
           <CategoryTag category={article.category} onImage />
           <View style={s.duration}>
@@ -159,12 +159,12 @@ export function ArticleRow({ article }: { article: Article }) {
 
 const s = StyleSheet.create({
   tag: { flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-start' },
-  tagOnImage: { backgroundColor: 'rgba(7,11,22,0.62)', paddingVertical: 4, paddingHorizontal: 9, borderRadius: radius.pill },
+  tagOnImage: { backgroundColor: alpha(colors.bg, 0.62), paddingVertical: 4, paddingHorizontal: 9, borderRadius: radius.pill },
   tagDot: { width: 6, height: 6, borderRadius: 3 },
   tagText: { fontFamily: font, fontSize: 11, fontWeight: '800', letterSpacing: 0.5, textTransform: 'uppercase' },
 
   play: { alignItems: 'center', justifyContent: 'center', backgroundColor: colors.frostHi },
-  duration: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: 'rgba(7,11,22,0.72)', paddingVertical: 3, paddingHorizontal: 7, borderRadius: 8 },
+  duration: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: alpha(colors.bg, 0.72), paddingVertical: 3, paddingHorizontal: 7, borderRadius: 8 },
   durationCorner: { position: 'absolute', right: 8, bottom: 8 },
   durationText: { fontFamily: font, color: colors.text, fontSize: 11, fontWeight: '800', fontVariant: ['tabular-nums'] },
 

@@ -16,7 +16,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useT } from '@/i18n';
 import { FitText } from './FitText';
 import { headingLineHeight } from '@/i18n/languages';
-import { colors, display, font, frostGradient, radius, space, TAB_BAR_SPACE } from '@/theme';
+import { alpha, colors, display, font, frostGradient, radius, space, TAB_BAR_SPACE } from '@/theme';
 import { PressScale, Sheen, useAnimatedProgress } from './motion';
 
 /** The flat navy canvas every screen sits on. Depth comes from solid lighter surfaces, not a glow. */
@@ -64,7 +64,7 @@ export function Screen({
       {headerInset && (
         <LinearGradient
           pointerEvents="none"
-          colors={['rgba(7,11,22,0.96)', 'rgba(7,11,22,0.75)', 'rgba(7,11,22,0)']}
+          colors={[alpha(colors.bg, 0.96), alpha(colors.bg, 0.75), alpha(colors.bg, 0)]}
           locations={[0, 0.6, 1]}
           style={[styles.headerFade, { height: insets.top + 72 }]}
         />

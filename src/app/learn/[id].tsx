@@ -12,7 +12,7 @@ import { Backdrop, Button, H1, Muted } from '@/components/ui';
 import { useT } from '@/i18n';
 import { ARTICLES, categoryOf, formatPublished, relatedTo, VIDEOS } from '@/lib/learn';
 import { SKILLS } from '@/lib/skills';
-import { colors, display, font, panelGradient, radius } from '@/theme';
+import { alpha, colors, display, font, panelGradient, radius } from '@/theme';
 
 const HERO = 340;
 
@@ -76,7 +76,7 @@ export default function ArticleScreen() {
           }}
         >
           <Animated.Image source={articleImage(article.id)} style={{ width, height: HERO }} resizeMode="cover" />
-          <LinearGradient colors={['rgba(7,11,22,0.55)', 'rgba(7,11,22,0)', 'rgba(7,11,22,0.6)', colors.bg]} locations={[0, 0.3, 0.75, 1]} style={StyleSheet.absoluteFill} />
+          <LinearGradient colors={[alpha(colors.bg, 0.55), alpha(colors.bg, 0), alpha(colors.bg, 0.6), colors.bg]} locations={[0, 0.3, 0.75, 1]} style={StyleSheet.absoluteFill} />
         </Animated.View>
 
         <View style={[s.body, { paddingBottom: insets.bottom + 48 }]}>
@@ -248,7 +248,7 @@ export default function ArticleScreen() {
 
       {/* Header fade appears once the hero photo has scrolled away, so the back button stays readable. */}
       <Animated.View pointerEvents="none" style={[s.topFade, { height: insets.top + 72, opacity: scrollY.interpolate({ inputRange: [HERO - 140, HERO - 40], outputRange: [0, 1], extrapolate: 'clamp' }) }]}>
-        <LinearGradient colors={['rgba(7,11,22,0.96)', 'rgba(7,11,22,0.75)', 'rgba(7,11,22,0)']} locations={[0, 0.6, 1]} style={{ flex: 1 }} />
+        <LinearGradient colors={[alpha(colors.bg, 0.96), alpha(colors.bg, 0.75), alpha(colors.bg, 0)]} locations={[0, 0.6, 1]} style={{ flex: 1 }} />
       </Animated.View>
 
       {/* Reading progress, pinned under the status bar. */}

@@ -25,7 +25,7 @@ import { clockLabel, periodOf } from '@/lib/time';
 import { useT } from '@/i18n';
 import type { Key } from '@/i18n/en';
 import { useAppState } from '@/state/AppStateProvider';
-import { colors, display, font, panelGradient, radius } from '@/theme';
+import { alpha, colors, display, font, panelGradient, radius } from '@/theme';
 
 function StatNumber({ value, label, delay }: { value: number; label: string; delay: number }) {
   const shown = useCountUp(value, { delay });
@@ -165,7 +165,7 @@ export default function HomeScreen() {
           <PressScale onPress={() => router.push({ pathname: '/learn/[id]', params: { id: pick.id } })} scaleTo={0.98} accessibilityLabel={`${t('learn.read')}: ${pick.title}`}>
             <View style={s.pick}>
               <Image source={articleImage(pick.id)} style={StyleSheet.absoluteFill} resizeMode="cover" />
-              <LinearGradient colors={['rgba(7,11,22,0.1)', 'rgba(7,11,22,0.94)']} locations={[0.2, 1]} style={StyleSheet.absoluteFill} />
+              <LinearGradient colors={[alpha(colors.bg, 0.1), alpha(colors.bg, 0.94)]} locations={[0.2, 1]} style={StyleSheet.absoluteFill} />
               <View style={s.pickTop}>
                 <CategoryTag category={pick.category} onImage />
               </View>
